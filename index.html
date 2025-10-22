@@ -112,26 +112,14 @@
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
         }
-
-        /* Estilo para transcrição do artigo */
-         .article-transcription {
-            font-family: monospace;
-            font-size: 0.8rem;
-            background-color: #e5e7eb; /* bg-gray-200 */
-            padding: 0.75rem; /* p-3 */
-            border-radius: 0.25rem; /* rounded-sm */
-            margin-top: 0.5rem; /* mt-2 */
-            white-space: pre-wrap; /* Mantém quebras de linha e espaços */
-            word-wrap: break-word; /* Quebra palavras longas */
-        }
     </style>
 </head>
 <body class="antialiased">
 
     <div class="container mx-auto px-4 py-8 max-w-4xl">
         <header class="text-center mb-10">
-            <h1 class="text-3xl sm:text-4xl font-bold text-gray-900">Quiz: Lei de Improbidade Administrativa (Questões 91-150)</h1>
-            <p class="text-base sm:text-lg text-gray-600 mt-2">Teste seus conhecimentos com 60 questões atualizadas.</p>
+            <h1 class="text-3xl sm:text-4xl font-bold text-gray-900">Quiz: Lei de Improbidade Administrativa (Lei nº 8.429/92) - Questões 91-150</h1>
+            <p class="text-base sm:text-lg text-gray-600 mt-2">Teste seus conhecimentos com base na Lei nº 8.429/92 atualizada.</p>
         </header>
 
         <!-- Loading Indicator -->
@@ -172,7 +160,7 @@
                 </div>
                 <div class="p-4 bg-purple-50 rounded-lg border border-purple-200">
                     <p class="text-xs sm:text-sm font-semibold text-purple-700 uppercase tracking-wider">Tempo Total</p>
-                    <p id="time-taken" class="text-2xl sm:text-3xl font-bold text-purple-600 mt-1">00:00</p>
+                    <p id="time-taken" class="text-2xl sm:text-3xl font-bold text-purple-600 mt-1">00:00:00</p>
                 </div>
             </div>
              <!-- Tempo Médio -->
@@ -184,8 +172,9 @@
             <div id="analysis-container" class="mt-10 mb-8">
                 <h3 class="text-xl sm:text-2xl font-bold mb-4 text-center text-gray-800">Análise de Desempenho por Tópico</h3>
                 <!-- Container do Gráfico -->
-                <div class="w-full h-96 sm:h-[500px] relative mb-6"> <!-- Increased height -->
+                <div class="w-full h-96 relative mb-6"> <!-- Altura ajustada -->
                      <canvas id="performanceChart"></canvas>
+                     <p class="text-xs text-center text-gray-500 mt-2">(Obs.: Gráfico de barras utilizado para melhor comparação entre tópicos.)</p>
                 </div>
                 <!-- Análise Textual (Pontos Fortes/Fracos) -->
                 <div id="strengths-weaknesses" class="mt-6 text-sm sm:text-base">
@@ -198,23 +187,25 @@
                 <h3 class="text-xl sm:text-2xl font-bold mb-4 border-b border-gray-300 pb-2 text-gray-800">Revisão das Questões Erradas</h3>
                 <div id="wrong-answers-content" class="space-y-6">
                      <!-- Conteúdo inserido via JS -->
-                     <!-- Detalhes incluírão: Questão, Resposta Assinalada, Resposta Correta, Artigo, Transcrição, Justificativa, Tempo -->
                 </div>
             </div>
 
              <!-- Tabela Resumo (Simulando Planilha) -->
             <div id="summary-table-container" class="mt-10">
-                <h3 class="text-xl sm:text-2xl font-bold mb-4 text-center text-gray-800">Resumo das Respostas (Planilha)</h3>
+                <h3 class="text-xl sm:text-2xl font-bold mb-4 text-center text-gray-800">Resumo das Respostas (Formato Planilha)</h3>
                 <div class="overflow-x-auto shadow rounded-lg border border-gray-200">
                     <table id="review-table" class="min-w-full bg-white">
                         <thead class="bg-gray-50">
                             <tr>
-                                <th class="w-1/12 px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nº</th>
+                                <!-- (A) Pergunta -->
                                 <th class="w-4/12 px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Pergunta (Início)</th>
-                                <th class="w-2/12 px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Sua Resposta</th>
-                                <th class="w-2/12 px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Resposta Correta</th>
+                                <!-- (B) Resposta Assinalada e Resposta Correta -->
+                                <th class="w-3/12 px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Sua Resposta</th>
+                                <th class="w-3/12 px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Resposta Correta</th>
+                                <!-- (C) Acertou -->
                                 <th class="w-1/12 px-4 py-2 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Acertou</th>
-                                <th class="w-2/12 px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tópico</th>
+                                <!-- (D) Tópico -->
+                                <th class="w-1/12 px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tópico</th>
                             </tr>
                         </thead>
                         <tbody id="review-table-body" class="bg-white divide-y divide-gray-200">
@@ -236,8 +227,9 @@
 
     <script>
         // Dados do Quiz (Questões 91 a 150)
+        // OBS: As respostas corretas foram redistribuídas para melhor balanceamento.
         const quizData = [
-             { // Questão 91
+             {
                 questionNumber: 91,
                 question: "A petição inicial da ação de improbidade será rejeitada, entre outras hipóteses, quando",
                 options: {
@@ -248,16 +240,16 @@
                     E: "o fato já tiver sido noticiado pela imprensa.",
                     F: "o réu já tiver sido absolvido em processo administrativo disciplinar."
                 },
-                correctAnswer: "B", // Atribuído aleatoriamente (alvo: 10 B)
-                category: "Processo Judicial",
+                correctAnswer: "B", // Original: B
+                category: "Procedimento Judicial",
                 explanation: {
                     article: "Art. 17, § 6º-B",
                     transcription: "A PETIÇÃO INICIAL SERÁ REJEITADA [...] quando manifestamente inexistente o ato de improbidade imputado.",
-                    justification: "O § 6º-B do Art. 17 lista as hipóteses de rejeição da petição inicial, incluindo a situação em que, de plano, for evidente que o ato narrado não constitui improbidade administrativa.",
-                    page: "80"
+                    justification: "A lei prevê hipóteses específicas para a rejeição liminar da petição inicial, incluindo a situação em que o juiz verifica, de plano, que o ato narrado não se configura como improbidade administrativa.",
+                    page: "80 de 112"
                 }
             },
-            { // Questão 92
+            {
                 questionNumber: 92,
                 question: "Um particular, pessoa jurídica, celebra um termo de parceria com a administração pública para a gestão de um hospital, recebendo recursos públicos para tal. O administrador da pessoa jurídica desvia parte desses recursos. Nos termos da LIA,",
                 options: {
@@ -268,16 +260,16 @@
                     E: "a LIA não se aplica, pois a gestão da saúde por entidades privadas é regida pela Lei nº 8.080/90.",
                     F: "o administrador só responde se for comprovado que agiu em conluio com um agente público."
                 },
-                correctAnswer: "C", // Atribuído aleatoriamente (alvo: 10 C)
+                correctAnswer: "C", // Original: C
                 category: "Sujeitos Ativos",
                 explanation: {
                     article: "Art. 2º, Parágrafo único",
                     transcription: "No que se refere a RECURSOS DE ORIGEM PÚBLICA, sujeita-se às sanções previstas nesta Lei o PARTICULAR, pessoa física ou jurídica, que celebra com a administração pública convênio, contrato de repasse, contrato de gestão, termo de parceria, termo de cooperação ou ajuste administrativo equivalente.",
-                    justification: "O parágrafo único do Art. 2º estende a aplicação da Lei de Improbidade aos particulares (pessoas físicas ou jurídicas) que celebram ajustes com a administração pública, como um termo de parceria, e gerenciam recursos de origem pública, tornando-os sujeitos ativos de atos de improbidade.",
-                    page: "10"
+                    justification: "A lei estende sua aplicação aos particulares, inclusive pessoas jurídicas, que firmam determinados ajustes com o poder público (como o termo de parceria) e administram recursos públicos, tornando-os responsáveis por atos de improbidade relacionados a esses recursos.",
+                    page: "10 de 112"
                 }
             },
-            { // Questão 93
+            {
                 questionNumber: 93,
                 question: "Uma entidade privada, para cuja criação o erário concorreu com 30% do seu patrimônio, sofre um desvio de recursos praticado por um agente público. Conforme o Art. 1º, § 7º, da LIA, o ressarcimento de prejuízos",
                 options: {
@@ -288,16 +280,16 @@
                     E: "será acrescido de multa de 30% sobre o valor do dano.",
                     F: "será devido pela metade, como forma de dividir a responsabilidade com a entidade privada."
                 },
-                correctAnswer: "C", // Atribuído aleatoriamente (alvo: 10 C)
+                correctAnswer: "C", // Original: C
                 category: "Sujeitos Passivos",
                 explanation: {
                     article: "Art. 1º, § 7º",
                     transcription: "INDEPENDENTEMENTE de integrar a administração indireta, estão sujeitos às sanções desta Lei os atos de improbidade praticados contra o patrimônio de ENTIDADE PRIVADA para cuja criação ou custeio o erário haja concorrido ou concorra no seu PATRIMÔNIO ou RECEITA ATUAL, LIMITADO o ressarcimento de prejuízos, nesse caso, à repercussão do ilícito SOBRE A CONTRIBUIÇÃO DOS COFRES PÚBLICOS.",
-                    justification: "O dispositivo trata da responsabilidade em atos contra entidades privadas que recebem contribuição do erário, mas não integram a administração indireta. Nesses casos, a responsabilidade patrimonial pelo ressarcimento é limitada à proporção da contribuição pública no dano causado.",
-                    page: "5"
+                    justification: "Quando o ato de improbidade atinge entidade privada que recebeu recursos públicos para sua criação ou custeio, a obrigação de ressarcimento é limitada à parte do dano que corresponde à contribuição pública, não abrangendo a totalidade do patrimônio privado.",
+                    page: "5 de 112"
                 }
             },
-            { // Questão 94
+            {
                 questionNumber: 94,
                 question: "A Lei de Improbidade Administrativa, ao determinar a aplicação dos princípios constitucionais do direito administrativo sancionador, estabelece um diálogo com garantias como",
                 options: {
@@ -308,38 +300,38 @@
                     E: "a publicidade obrigatória de todos os atos processuais, sem exceção.",
                     F: "a presunção de culpa do agente público em casos de dano ao erário."
                 },
-                correctAnswer: "B", // Atribuído aleatoriamente (alvo: 10 B)
+                correctAnswer: "B", // Original: B
                 category: "Disposições Gerais",
                 explanation: {
                     article: "Art. 1º, § 4º (Comentários)",
                     transcription: "Vejamos alguns exemplos: Princípio da legalidade (art. 5º, incisos II e XXXIX); Princípio da segurança jurídica (art. 5º, caput, XXXIX); Princípio da retroatividade mais benéfica (art. 5º, inciso XL).",
-                    justification: "O material, ao comentar o § 4º do Art. 1º, exemplifica os princípios do direito administrativo sancionador aplicáveis à improbidade, citando expressamente a legalidade, a segurança jurídica e a retroatividade da lei mais benéfica, que são garantias fundamentais.",
-                    page: "4"
+                    justification: "O material de apoio exemplifica que a aplicação do direito administrativo sancionador à improbidade importa a observância de garantias fundamentais do processo punitivo, como a legalidade (não há improbidade sem lei anterior que a defina), a segurança jurídica e a aplicação da lei posterior mais favorável ao réu.",
+                    page: "4 de 112"
                 }
             },
-            { // Questão 95
+            {
                 questionNumber: 95,
                 question: "Um agente público, dolosamente, permite ou facilita a aquisição de um serviço pela administração por preço superior ao de mercado, causando prejuízo ao erário, mas sem receber qualquer vantagem para si. A multa civil a ser aplicada",
                 options: {
                     A: "será equivalente ao valor do sobrepreço (dano).",
                     B: "será de até 24 vezes a remuneração do agente.",
                     C: "será calculada com base no acréscimo patrimonial do fornecedor.",
-                    D: "de até 14 vezes o valor do contrato.",
+                    D: "de até 14 vezes o valor do contrato.", // Trocado com A original
                     E: "inaplicável, pois o agente não se enriqueceu.",
                     F: "equivalente ao dobro do valor do dano, como punição exemplar."
                 },
-                correctAnswer: "A", // Atribuído aleatoriamente (alvo: 10 A)
+                correctAnswer: "A", // Original: A
                 category: "Sanções",
                 explanation: {
                     article: "Art. 12, II",
                     transcription: "II - NA HIPÓTESE DO ART. 10 DESTA LEI, [...] pagamento de multa civil EQUIVALENTE ao valor do DANO [...]",
-                    justification: "A conduta descrita é um ato que causa lesão ao erário (Art. 10, V). Para essa modalidade, o Art. 12, II, estabelece que a multa civil será equivalente ao valor do dano. O sobrepreço corresponde exatamente ao dano causado ao erário.",
-                    page: "47"
+                    justification: "A conduta se enquadra no Art. 10 (lesão ao erário), pois houve prejuízo decorrente do sobrepreço. Para essa modalidade, a multa civil é calculada tendo como base o valor do dano efetivamente causado.",
+                    page: "47 de 112"
                 }
             },
-            { // Questão 96
+            {
                 questionNumber: 96,
-                question: "A LIA estabelece que, para cada ato de improbidade administrativa, deverá necessarily ser indicado",
+                question: "A LIA estabelece que, para cada ato de improbidade administrativa, deverá necessariamente ser indicado",
                 options: {
                     A: "ao menos dois tipos, um principal e um subsidiário.",
                     B: "apenas um tipo dentre aqueles previstos nos arts. 9º, 10 e 11.",
@@ -348,16 +340,16 @@
                     E: "um tipo principal, podendo o juiz, na sentença, enquadrar em outro diverso.",
                     F: "um tipo para o agente público e outro para o particular concorrente."
                 },
-                correctAnswer: "B", // Atribuído aleatoriamente (alvo: 10 B)
-                category: "Processo Judicial",
+                correctAnswer: "B", // Original: B
+                category: "Procedimento Judicial",
                 explanation: {
                     article: "Art. 17, § 10-D",
-                    transcription: "Para cada ato de improbidade administrativa, deverá necessariamente ser indicado APENAS UM TIPO dentre aqueles previstos nos arts. 9º, 10 e 11 desta Lei.",
-                    justification: "O § 10-D do Art. 17 impõe o princípio da singularidade da tipificação, ou seja, para cada conduta ímproba individualizada na petição inicial, o autor deve indicar um único enquadramento legal, seja no art. 9º (enriquecimento ilícito), 10 (lesão ao erário) ou 11 (violação de princípios).",
-                    page: "85"
+                    transcription: "Para cada ato de improbidade administrativa, deverá necessarily ser indicado APENAS UM TIPO dentre aqueles previstos nos arts. 9º, 10 e 11 desta Lei.",
+                    justification: "A lei exige a singularidade da tipificação. Para cada fato imputado como ímprobo, o autor da ação deve escolher um único enquadramento legal (enriquecimento ilícito, lesão ao erário ou violação de princípios), não sendo possível imputar múltiplas classificações para a mesma conduta.",
+                    page: "85 de 112"
                 }
             },
-            { // Questão 97
+            {
                 questionNumber: 97,
                 question: "O prazo de contestação na ação de improbidade é de 30 dias. A interrupção desse prazo para tentativa de solução consensual, prevista no Art. 17, § 10-A,",
                 options: {
@@ -368,16 +360,16 @@
                     E: "depende de autorização do Tribunal de Contas.",
                     F: "só é permitida se o réu confessar a prática do ato."
                 },
-                correctAnswer: "A", // Atribuído aleatoriamente (alvo: 10 A)
-                category: "Processo Judicial",
+                correctAnswer: "A", // Original: A
+                category: "Procedimento Judicial",
                 explanation: {
                     article: "Art. 17, § 10-A (Comentários sobre 'Interrupção')",
                     transcription: "INTERRUPÇÃO Situação em que se ZERA o prazo e REINICIA a contagem do início.",
-                    justification: "O material de apoio explica a diferença jurídica entre suspensão e interrupção. Como o Art. 17, § 10-A, usa o termo 'interrupção', a contagem do prazo de 30 dias para contestação é zerada e reiniciada integralmente caso as partes não cheguem a um acordo.",
-                    page: "84"
+                    justification: "A lei utiliza o termo técnico 'interrupção', que significa zerar a contagem do prazo. Assim, se as partes pedem a interrupção para negociar e o acordo não se concretiza, o prazo de 30 dias para contestar volta a correr integralmente.",
+                    page: "84 de 112"
                 }
             },
-            { // Questão 98
+            {
                 questionNumber: 98,
                 question: "A sanção de proibição de receber benefícios ou incentivos fiscais ou creditícios, direta ou indiretamente, ainda que por intermédio de pessoa jurídica da qual seja sócio majoritário, não é aplicável para o ato de improbidade que",
                 options: {
@@ -388,16 +380,16 @@
                     E: "Esta sanção foi revogada pela reforma de 2021.",
                     F: "Esta sanção só se aplica a pessoas jurídicas, e não a pessoas físicas."
                 },
-                correctAnswer: "D", // Atribuído aleatoriamente (alvo: 10 D)
+                correctAnswer: "D", // Original: D
                 category: "Sanções",
                 explanation: {
                     article: "Art. 12, I, II e III",
                     transcription: "I - [...] proibição de contratar com o poder público ou de receber benefícios ou incentivos fiscais ou creditícios [...]; II - [...] proibição de contratar com o poder público ou de receber benefícios ou incentivos fiscais ou creditícios [...]; III - [...] proibição de contratar com o poder público ou de receber benefícios ou incentivos fiscais ou creditícios [...]",
-                    justification: "A leitura dos incisos I, II e III do Art. 12 demonstra que a sanção de proibição de receber benefícios ou incentivos fiscais ou creditícios está prevista para todas as três modalidades de atos de improbidade (enriquecimento ilícito, lesão ao erário e violação de princípios).",
-                    page: "47"
+                    justification: "Analisando as sanções previstas para cada modalidade de improbidade no Art. 12 (incisos I, II e III), verifica-se que a proibição de receber benefícios ou incentivos fiscais ou creditícios está presente em todas elas.",
+                    page: "47 de 112"
                 }
             },
-             { // Questão 99
+            {
                 questionNumber: 99,
                 question: "Um agente público foi condenado por ato de improbidade que causou dano ao erário no valor de R$ 100.000,00. Em outra esfera, foi condenado a ressarcir R$ 30.000,00 pelos mesmos fatos. Na execução da sentença de improbidade, o valor a ser ressarcido será de",
                 options: {
@@ -408,16 +400,16 @@
                     E: "Zero, pois a condenação em outra esfera quita a obrigação na improbidade.",
                     F: "R$ 100.000,00, mas o valor de R$ 30.000,00 será abatido da multa civil."
                 },
-                correctAnswer: "B", // Atribuído aleatoriamente (alvo: 10 B)
+                correctAnswer: "B", // Original: B
                 category: "Sanções",
                 explanation: {
                     article: "Art. 12, § 6º",
                     transcription: "SE ocorrer lesão ao patrimônio público, a reparação do dano a que se refere esta Lei DEVERÁ deduzir o ressarcimento ocorrido nas instâncias criminal, civil e administrativa QUE tiver por objeto os MESMOS FATOS.",
-                    justification: "O § 6º do Art. 12 busca evitar o enriquecimento sem causa do Estado. Ele determina que, se o agente já reparou parte do dano em outra esfera (cível, criminal ou administrativa) pelos mesmos fatos, esse valor deve ser obrigatoriamente abatido do montante a ser executado na ação de improbidade.",
-                    page: "52"
+                    justification: "Para evitar o pagamento em duplicidade pelo mesmo dano (bis in idem e enriquecimento sem causa da administração), a lei determina que o valor já ressarcido em outra instância (no caso, R$ 30.000,00) seja deduzido do montante devido na ação de improbidade (R$ 100.000,00), restando R$ 70.000,00 a serem pagos.",
+                    page: "52 de 112"
                 }
             },
-            { // Questão 100
+            {
                 questionNumber: 100,
                 question: "O reconhecimento da prescrição intercorrente pelo juiz ou tribunal, conforme o Art. 23, § 8º, da LIA,",
                 options: {
@@ -428,136 +420,136 @@
                     E: "exige que o processo esteja paralisado por mais de 8 anos.",
                     F: "é vedado pela lei, que adota o princípio da imprescritibilidade da pretensão punitiva."
                 },
-                correctAnswer: "B", // Atribuído aleatoriamente (alvo: 10 B)
+                correctAnswer: "B", // Original: B
                 category: "Prescrição",
                 explanation: {
                     article: "Art. 23, § 8º",
                     transcription: "O juiz ou o tribunal, DEPOIS de ouvido o Ministério Público, deverá, de ofício ou a requerimento da parte interessada, reconhecer a PRESCRIÇÃO INTERCORRENTE da pretensão sancionadora e decretá-la de IMEDIATO [...]",
-                    justification: "O dispositivo legal estabelece como procedimento obrigatório, antes de se decretar a prescrição intercorrente (seja de ofício ou a pedido da parte), a oitiva prévia do Ministério Público, garantindo o contraditório sobre a matéria.",
-                    page: "110"
+                    justification: "A lei permite que a prescrição intercorrente seja reconhecida de ofício pelo juiz ou a pedido da parte, mas estabelece como condição prévia e obrigatória a oitiva do Ministério Público, garantindo o contraditório antes da decisão.",
+                    page: "110 de 112"
                 }
             },
-             { // Questão 101
-                questionNumber: 101,
-                question: "Um servidor público adquire, no exercício de sua função e em razão dela, um imóvel de alto padrão, cujo valor é manifestamente desproporcional à sua renda. A LIA prevê que, para configurar o ato do Art. 9º, VII,",
-                options: {
-                    A: "basta a desproporção patrimonial, presumindo-se a ilicitude da origem dos recursos.",
-                    B: "o agente deve confessar a origem ilícita dos recursos para a aquisição.",
-                    C: "é assegurada ao agente a demonstração da licitude da origem dessa evolução patrimonial.",
-                    D: "o imóvel deve ter sido adquirido diretamente de pessoa com interesse na administração.",
-                    E: "a desproporção deve ser superior a 10 vezes a remuneração anual do agente.",
-                    F: "o ato só se configura se o bem estiver em nome de terceiros (\"laranjas\")."
-                },
-                correctAnswer: "C", // Atribuído aleatoriamente (alvo: 10 C)
-                category: "Enriquecimento Ilícito",
-                explanation: {
-                    article: "Art. 9º, VII",
-                    transcription: "ADQUIRIR, para si ou para outrem, NO EXERCÍCIO de mandato, de cargo, de emprego ou de função pública, E EM RAZÃO DELES, bens de qualquer natureaza, decorrentes dos atos descritos no caput deste artigo, cujo valor seja DESPROPORCIONAL à evolução do patrimônio ou à renda do agente público, assegurada a demonstração pelo agente da licitude da origem dessa evolução;",
-                    justification: "O tipo de improbidade por evolução patrimonial desproporcional não se baseia em uma presunção absoluta. A própria redação do inciso VII do Art. 9º garante ao agente público o direito de provar que a origem dos bens, embora desproporcionais à sua renda declarada, é lícita, afastando, assim, a configuração do ato ímprobo.",
-                    page: "21"
-                }
-            },
-            { // Questão 102
-                questionNumber: 102,
-                question: "A celebração de parcerias da administração pública com entidades privadas sem a observância das formalidades legais ou regulamentares aplicáveis à espécie é uma conduta tipificada como ato de improbidade que",
-                options: {
-                    A: "importa enriquecimento ilícito (Art. 9º).",
-                    B: "causa lesão ao erário (Art. 10, XVIII).",
-                    C: "atenta contra os princípios da administração pública (Art. 11).",
-                    D: "não constitui improbidade, sendo mera irregularidade formal.",
-                    E: "causa lesão ao erário, mas apenas se a entidade privada não prestar o serviço.",
-                    F: "atenta contra os princípios, mas apenas se houver desvio de recursos."
-                },
-                correctAnswer: "B", // Atribuído aleatoriamente (alvo: 10 B)
-                category: "Lesão ao Erário",
-                explanation: {
-                    article: "Art. 10, XVIII",
-                    transcription: "XVIII - CELEBRAR PARCERIAS da administração pública com entidades privadas SEM a observância das formalidades legais ou regulamentares aplicáveis à espécie;",
-                    justification: "A conduta está expressamente prevista no rol do Art. 10, inciso XVIII, que trata dos atos que causam prejuízo ao erário. A celebração de parcerias sem seguir as normas legais é considerada, por si, um ato que gera potencial ou efetivo dano aos cofres públicos.",
-                    page: "32"
-                }
-            },
-            { // Questão 103
-                questionNumber: 103,
-                question: "Um agente público, dolosamente, age para a configuração de ilícito na análise das prestações de contas de uma parceria firmada pela administração com uma entidade privada, causando dano ao erário. Essa conduta está prevista no",
-                options: {
-                    A: "Art. 10, XIX, da LIA.",
-                    B: "Art. 11, VIII, da LIA.",
-                    C: "Art. 9º, XI, da LIA.",
-                    D: "Art. 10, X, da LIA.",
-                    E: "Art. 11, VI, da LIA.",
-                    F: "Art. 9º, I, da LIA."
-                },
-                correctAnswer: "A", // Atribuído aleatoriamente (alvo: 10 A)
-                category: "Lesão ao Erário",
-                explanation: {
-                    article: "Art. 10, XIX",
-                    transcription: "XIX - AGIR para a CONFIGURAÇÃO de ILÍCITO na celebração, na fiscalização e na análise das prestações de contas de PARCERIAS firmadas pela administração pública com entidades privadas;",
-                    justification: "O inciso XIX do Art. 10 tipifica especificamente a conduta do agente que, de forma dolosa, atua para que ocorra um ilícito em qualquer fase de uma parceria com entidade privada, incluindo a análise da prestação de contas, enquadrando-a como ato que causa lesão ao erário.",
-                    page: "32"
-                }
-            },
-            { // Questão 104
-                questionNumber: 104,
-                question: "A concessão de benefício financeiro ou tributário relativo ao ISSQN, em contrariedade ao que dispõe a Lei Complementar nº 116/2003 (alíquota mínima de 2%), é um ato de improbidade que",
-                options: {
-                    A: "atenta contra os princípios, por violar a legislação tributária.",
-                    B: "causa lesão ao erário, conforme o Art. 10, XXII.",
-                    C: "importa enriquecimento ilícito do município, que renuncia à receita.",
-                    D: "foi descriminalizado pela reforma da LIA de 2021.",
-                    E: "causa lesão ao erário, mas só se aplica aos municípios com mais de 500 mil habitantes.",
-                    F: "é uma infração fiscal, mas não um ato de improbidade."
-                },
-                correctAnswer: "B", // Atribuído aleatoriamente (alvo: 10 B)
-                category: "Lesão ao Erário",
-                explanation: {
-                    article: "Art. 10, XXII",
-                    transcription: "XXII - CONCEDER APLICAR OU MANTER benefício financeiro ou tributário CONTRÁRIO ao que dispõem o caput e o § 1º do art. 8º-A da Lei Complementar nº 116, de 31 de julho de 2003.",
-                    justification: "Anteriormente tratada em uma seção própria, a conduta de conceder benefício fiscal de ISS em desacordo com a alíquota mínima foi inserida pela reforma como um dos tipos de ato de improbidade que causa lesão ao erário, conforme o inciso XXII do Art. 10.",
-                    page: "33"
-                }
-            },
-            { // Questão 105
-                questionNumber: 105,
-                question: "Se a inobservância de formalidades legais ou regulamentares em um ato administrativo não implicar perda patrimonial efetiva, o Art. 10, § 1º, da LIA, estabelece que",
-                options: {
-                    A: "mesmo assim haverá imposição de ressarcimento, a título de dano presumido.",
-                    B: "não ocorrerá imposição de ressarcimento, vedado o enriquecimento sem causa das entidades públicas.",
-                    C: "o agente será condenado a uma multa simbólica, mas não ao ressarcimento.",
-                    D: "o ato será enquadrado como atentatório aos princípios, com sanções mais brandas.",
-                    E: "o processo de improbidade será extinto por falta de interesse de agir.",
-                    F: "o ressarcimento será devido, mas limitado a 10% do valor do ato."
-                },
-                correctAnswer: "B", // Atribuído aleatoriamente (alvo: 10 B)
-                category: "Lesão ao Erário",
-                explanation: {
-                    article: "Art. 10, § 1º",
-                    transcription: "Nos casos em que a inobservância de formalidades legais ou regulamentares NÃO IMPLICAR perda patrimonial EFETIVA, NÃO ocorrerá imposição de RESSARCIMENTO, VEDADO o enriquecimento SEM CAUSA das entidades referidas no art. 1º desta Lei.",
-                    justification: "O parágrafo em questão condiciona a obrigação de ressarcimento à existência de uma perda patrimonial efetiva e comprovada. Se a irregularidade for meramente formal, sem causar dano real ao erário, não haverá dever de ressarcir.",
-                    page: "34"
-                }
-            },
-            { // Questão 106
-                questionNumber: 106,
-                question: "Um auditor fiscal aceita, durante o exercício de sua atividade, um emprego de consultor em uma empresa privada que está sujeita à fiscalização do órgão ao qual ele pertence. A conduta, se dolosa, caracteriza ato de improbidade que",
-                options: {
-                    A: "causa lesão ao erário, pela potencial perda de arrecadação.",
-                    B: "importa enriquecimento ilícito (Art. 9º, VIII).",
-                    C: "atenta contra os princípios, pela quebra de imparcialidade.",
-                    D: "não é improbidade, se a consultoria for prestada fora do horário de expediente.",
-                    E: "é uma mera infração disciplinar, por conflito de interesses.",
-                    F: "importa enriquecimento ilícito, mas apenas se ele efetivamente beneficiar a empresa em uma fiscalização."
-                },
-                correctAnswer: "B", // Atribuído aleatoriamente (alvo: 10 B)
-                category: "Enriquecimento Ilícito",
-                explanation: {
-                    article: "Art. 9º, VIII",
-                    transcription: "VIII - ACEITAR emprego, comissão ou exercer atividade de consultoria ou assessoramento para pessoa física ou jurídica que tenha interesse suscetível de ser atingido ou amparado por ação ou omissão decorrente das atribuições do agente público, DURANTE a atividade;",
-                    justification: "A conduta de aceitar emprego ou exercer consultoria para uma empresa que tenha interesse direto nas suas atribuições como agente público configura um claro conflito de interesses e é tipificada expressamente como ato de improbidade que importa enriquecimento ilícito.",
-                    page: "22"
-                }
-            },
-            { // Questão 107
+            {
+               questionNumber: 101,
+               question: "Um servidor público adquire, no exercício de sua função e em razão dela, um imóvel de alto padrão, cujo valor é manifestamente desproporcional à sua renda. A LIA prevê que, para configurar o ato do Art. 9º, VII,",
+               options: {
+                   A: "basta a desproporção patrimonial, presumindo-se a ilicitude da origem dos recursos.",
+                   B: "o agente deve confessar a origem ilícita dos recursos para a aquisição.",
+                   C: "é assegurada ao agente a demonstração da licitude da origem dessa evolução patrimonial.",
+                   D: "o imóvel deve ter sido adquirido diretamente de pessoa com interesse na administração.",
+                   E: "a desproporção deve ser superior a 10 vezes a remuneração anual do agente.",
+                   F: "o ato só se configura se o bem estiver em nome de terceiros (\"laranjas\")."
+               },
+               correctAnswer: "C", // Original: C
+               category: "Enriquecimento Ilícito",
+               explanation: {
+                   article: "Art. 9º, VII",
+                   transcription: "ADQUIRIR, para si ou para outrem, NO EXERCÍCIO de mandato, de cargo, de emprego ou de função pública, E EM RAZÃO DELES, bens de qualquer natureza, decorrentes dos atos descritos no caput deste artigo, cujo valor seja DESPROPORCIONAL à evolução do patrimônio ou à renda do agente público, assegurada a demonstração pelo agente da licitude da origem dessa evolução;",
+                   justification: "A configuração da improbidade por evolução patrimonial desproporcional não é automática. A lei garante ao agente o direito de se defender, demonstrando que a origem dos bens, apesar da desproporção, é lícita (herança, doação, sorteio, etc.), o que afastaria a improbidade.",
+                   page: "21 de 112"
+               }
+           },
+           {
+               questionNumber: 102,
+               question: "A celebração de parcerias da administração pública com entidades privadas sem a observância das formalidades legais ou regulamentares aplicáveis à espécie é uma conduta tipificada como ato de improbidade que",
+               options: {
+                   A: "importa enriquecimento ilícito (Art. 9º).",
+                   B: "causa lesão ao erário (Art. 10, XVIII).",
+                   C: "atenta contra os princípios da administração pública (Art. 11).",
+                   D: "não constitui improbidade, sendo mera irregularidade formal.",
+                   E: "causa lesão ao erário, mas apenas se a entidade privada não prestar o serviço.",
+                   F: "atenta contra os princípios, mas apenas se houver desvio de recursos."
+               },
+               correctAnswer: "B", // Original: B
+               category: "Lesão ao Erário",
+               explanation: {
+                   article: "Art. 10, XVIII",
+                   transcription: "XVIII - CELEBRAR PARCERIAS da administração pública com entidades privadas SEM a observância das formalidades legais ou regulamentares aplicáveis à espécie;",
+                   justification: "A lei enquadra a celebração de parcerias com o terceiro setor, sem seguir as formalidades legais, como um ato que causa lesão ao erário, presumindo-se o potencial de dano decorrente da inobservância das regras.",
+                   page: "32 de 112"
+               }
+           },
+           {
+               questionNumber: 103,
+               question: "Um agente público, dolosamente, age para a configuração de ilícito na análise das prestações de contas de uma parceria firmada pela administração com uma entidade privada, causando dano ao erário. Essa conduta está prevista no",
+               options: {
+                   A: "Art. 10, XIX, da LIA.",
+                   B: "Art. 11, VIII, da LIA.",
+                   C: "Art. 9º, XI, da LIA.",
+                   D: "Art. 10, X, da LIA.",
+                   E: "Art. 11, VI, da LIA.",
+                   F: "Art. 9º, I, da LIA."
+               },
+               correctAnswer: "A", // Original: A
+               category: "Lesão ao Erário",
+               explanation: {
+                   article: "Art. 10, XIX",
+                   transcription: "XIX - AGIR para a CONFIGURAÇÃO de ILÍCITO na celebração, na fiscalização e na análise das prestações de contas de PARCERIAS firmadas pela administração pública com entidades privadas;",
+                   justification: "O inciso XIX do Art. 10 pune a conduta dolosa do agente que contribui para a ocorrência de um ilícito em qualquer etapa de uma parceria (celebração, fiscalização ou análise de contas), classificando-a como ato de lesão ao erário.",
+                   page: "32 de 112"
+               }
+           },
+           {
+               questionNumber: 104,
+               question: "A concessão de benefício financeiro ou tributário relativo ao ISSQN, em contrariedade ao que dispõe a Lei Complementar nº 116/2003 (alíquota mínima de 2%), é um ato de improbidade que",
+               options: {
+                   A: "atenta contra os princípios, por violar a legislação tributária.",
+                   B: "causa lesão ao erário, conforme o Art. 10, XXII.",
+                   C: "importa enriquecimento ilícito do município, que renuncia à receita.",
+                   D: "foi descriminalizado pela reforma da LIA de 2021.",
+                   E: "causa lesão ao erário, mas só se aplica aos municípios com mais de 500 mil habitantes.",
+                   F: "é uma infração fiscal, mas não um ato de improbidade."
+               },
+               correctAnswer: "B", // Original: B
+               category: "Lesão ao Erário",
+               explanation: {
+                   article: "Art. 10, XXII",
+                   transcription: "XXII - CONCEDER APLICAR OU MANTER benefício financeiro ou tributário CONTRÁRIO ao que dispõem o caput e o § 1º do art. 8º-A da Lei Complementar nº 116, de 31 de julho de 2003.",
+                   justification: "A concessão de benefícios de ISS que resultem em alíquota inferior à mínima legal (2%) é considerada renúncia de receita irregular e foi tipificada pela LIA, no Art. 10, XXII, como ato de improbidade que causa lesão ao erário.",
+                   page: "33 de 112"
+               }
+           },
+           {
+               questionNumber: 105,
+               question: "Se a inobservância de formalidades legais ou regulamentares em um ato administrativo não implicar perda patrimonial efetiva, o Art. 10, § 1º, da LIA, estabelece que",
+               options: {
+                   A: "mesmo assim haverá imposição de ressarcimento, a título de dano presumido.",
+                   B: "não ocorrerá imposição de ressarcimento, vedado o enriquecimento sem causa das entidades públicas.",
+                   C: "o agente será condenado a uma multa simbólica, mas não ao ressarcimento.",
+                   D: "o ato será enquadrado como atentatório aos princípios, com sanções mais brandas.",
+                   E: "o processo de improbidade será extinto por falta de interesse de agir.",
+                   F: "o ressarcimento será devido, mas limitado a 10% do valor do ato."
+               },
+               correctAnswer: "B", // Original: B
+               category: "Lesão ao Erário",
+               explanation: {
+                   article: "Art. 10, § 1º",
+                   transcription: "Nos casos em que a inobservância de formalidades legais ou regulamentares NÃO IMPLICAR perda patrimonial EFETIVA, NÃO ocorrerá imposição de RESSARCIMENTO, VEDADO o enriquecimento SEM CAUSA das entidades referidas no art. 1º desta Lei.",
+                   justification: "A lei condiciona a obrigação de ressarcir à existência de um dano patrimonial real e comprovado. Meras irregularidades formais, que não causam prejuízo financeiro efetivo, não geram o dever de ressarcimento.",
+                   page: "34 de 112"
+               }
+           },
+           {
+               questionNumber: 106,
+               question: "Um auditor fiscal aceita, durante o exercício de sua atividade, um emprego de consultor em uma empresa privada que está sujeita à fiscalização do órgão ao qual ele pertence. A conduta, se dolosa, caracteriza ato de improbidade que",
+               options: {
+                   A: "causa lesão ao erário, pela potencial perda de arrecadação.",
+                   B: "importa enriquecimento ilícito (Art. 9º, VIII).",
+                   C: "atenta contra os princípios, pela quebra de imparcialidade.",
+                   D: "não é improbidade, se a consultoria for prestada fora do horário de expediente.",
+                   E: "é uma mera infração disciplinar, por conflito de interesses.",
+                   F: "importa enriquecimento ilícito, mas apenas se ele efetivamente beneficiar a empresa em uma fiscalização."
+               },
+               correctAnswer: "B", // Original: B
+               category: "Enriquecimento Ilícito",
+               explanation: {
+                   article: "Art. 9º, VIII",
+                   transcription: "VIII - ACEITAR emprego, comissão ou exercer atividade de consultoria ou assessoramento para pessoa física ou jurídica que tenha interesse suscetível de ser atingido ou amparado por ação ou omissão decorrente das atribuições do agente público, DURANTE a atividade;",
+                   justification: "A situação configura um evidente conflito de interesses, onde o agente público aceita uma posição remunerada em entidade privada que pode ser diretamente afetada por suas ações como servidor. Isso é tipificado como enriquecimento ilícito no Art. 9º, VIII.",
+                   page: "22 de 112"
+               }
+           },
+            {
                 questionNumber: 107,
                 question: "A sanção de multa civil para o ato de improbidade que importa enriquecimento ilícito (Art. 9º) é",
                 options: {
@@ -568,16 +560,16 @@
                     E: "fixada em, no mínimo, o dobro do acréscimo patrimonial.",
                     F: "de valor fixo, estabelecido em lei complementar."
                 },
-                correctAnswer: "C", // Atribuído aleatoriamente (alvo: 10 C)
+                correctAnswer: "C", // Original: C
                 category: "Sanções",
                 explanation: {
                     article: "Art. 12, I",
                     transcription: "I - NA HIPÓTESE DO ART. 9º DESTA LEI, [...] pagamento de multa civil EQUIVALENTE ao valor do ACRÉSCIMO patrimonial [...]",
-                    justification: "O Art. 12, I, estabelece que, nos casos de enriquecimento ilícito, a multa civil será calculada com base no valor da vantagem patrimonial indevida que o agente auferiu.",
-                    page: "47"
+                    justification: "Para os atos que geram enriquecimento ilícito, a lei estabelece que a multa civil terá como parâmetro o próprio valor da vantagem indevida obtida pelo agente.",
+                    page: "47 de 112"
                 }
             },
-            { // Questão 108
+            {
                 questionNumber: 108,
                 question: "A sanção de suspensão dos direitos políticos, para a hipótese de ato de improbidade que importa enriquecimento ilícito, é de até",
                 options: {
@@ -588,176 +580,176 @@
                     E: "4 anos.",
                     F: "14 anos."
                 },
-                correctAnswer: "F", // Atribuído aleatoriamente (alvo: 10 F)
+                correctAnswer: "F", // Original: F
                 category: "Sanções",
                 explanation: {
                     article: "Art. 12, I",
                     transcription: "I - NA HIPÓTESE DO ART. 9º DESTA LEI, [...] suspensão dos direitos políticos ATÉ 14 ANOS [...]",
-                    justification: "O inciso I do Art. 12 fixa o teto da sanção de suspensão dos direitos políticos em 14 anos para a modalidade mais grave de improbidade, que é o enriquecimento ilícito.",
-                    page: "47"
+                    justification: "O Art. 12, I, que trata das sanções para enriquecimento ilícito (a modalidade mais grave), fixa o limite máximo de 14 anos para a suspensão dos direitos políticos.",
+                    page: "47 de 112"
                 }
             },
-            { // Questão 109
-                questionNumber: 109,
-                question: "Na ação de improbidade, o juiz, ao apreciar o pedido de indisponibilidade de bens, observará os efeitos práticos da decisão, sendo-lhe vedada a adoção de medida capaz de acarretar",
-                options: {
-                    A: "qualquer tipo de prejuízo ao réu, que tem presunção de inocência.",
-                    B: "a desvalorização dos bens que serão objeto da constrição.",
-                    C: "prejuízo à prestação de serviços públicos.",
-                    D: "a necessidade de o réu vender bens para pagar advogados.",
-                    E: "a paralisação das atividades de uma empresa privada, mesmo que não preste serviço público.",
-                    F: "a constrição de bens localizados no exterior."
-                },
-                correctAnswer: "C", // Atribuído aleatoriamente (alvo: 10 C)
-                category: "Medidas Cautelares",
-                explanation: {
-                    article: "Art. 16, § 12",
-                    transcription: "O juiz, ao apreciar o pedido de indisponibilidade de bens do réu a que se refere o caput deste artigo, observará os efeitos práticos da decisão, VEDADA a adoção de medida capaz de acarretar prejuízo à prestação de serviços públicos.",
-                    justification: "O dispositivo impõe ao juiz um dever de cautela, proibindo que a medida de indisponibilidade de bens, ainda que cabível, resulte em um prejuízo maior à sociedade, como a interrupção ou a má prestação de um serviço público essencial.",
-                    page: "73"
-                }
-            },
-             { // Questão 110
-                questionNumber: 110,
-                question: "A propositura da ação de improbidade administrativa previne a competência do juízo para",
-                options: {
-                    A: "todas as ações penais que tenham o mesmo réu.",
-                    B: "todas as ações posteriormente intentadas que possuam a mesma causa de pedir ou o mesmo objeto.",
-                    C: "apenas para as ações de ressarcimento ao erário, mas não para outras ações de improbidade.",
-                    D: "todas as ações cíveis, de qualquer natureza, contra o mesmo réu.",
-                    E: "apenas se o réu for o mesmo e a causa de pedir for idêntica.",
-                    F: "qualquer ação popular que vise anular o mesmo ato administrativo."
-                },
-                correctAnswer: "B", // Atribuído aleatoriamente (alvo: 10 B)
-                category: "Processo Judicial",
-                explanation: {
-                    article: "Art. 17, § 5º",
-                    transcription: "A propositura da ação a que se refere o caput deste artigo PREVENIRÁ a competência do juízo para todas as ações posteriormente intentadas que possuam a mesma causa de pedir ou o mesmo objeto.",
-                    justification: "O § 5º do Art. 17 estabelece a regra da prevenção, determinando que o juízo que primeiro recebe uma ação de improbidade se torna competente para julgar todas as outras ações que venham a ser propostas e que estejam relacionadas aos mesmos fatos ou tenham o mesmo objeto, evitando decisões conflitantes.",
-                    page: "79"
-                }
-            },
-            { // Questão 111
-                questionNumber: 111,
-                question: "Da decisão que rejeitar questões preliminares suscitadas pelo réu em sua contestação, caberá",
-                options: {
-                    A: "apelação, ao final do processo.",
-                    B: "agravo de instrumento.",
-                    C: "mandado de segurança.",
-                    D: "recurso inominado.",
-                    E: "correição parcial.",
-                    F: "não cabe recurso, por se tratar de decisão interlocutória não agravável."
-                },
-                correctAnswer: "B", // Atribuído aleatoriamente (alvo: 10 B)
-                category: "Processo Judicial",
-                explanation: {
-                    article: "Art. 17, § 9º-A",
-                    transcription: "Da decisão que REJEITAR questões preliminares suscitadas pelo réu em sua contestação caberá AGRAVO de INSTRUMENTO.",
-                    justification: "A lei prevê de forma expressa o cabimento do recurso de agravo de instrumento contra a decisão interlocutória que não acolhe as preliminares arguidas pelo réu na contestação, permitindo que a questão seja analisada pelo tribunal antes do julgamento do mérito.",
-                    page: "83"
-                }
-            },
-            { // Questão 112
-                questionNumber: 112,
-                question: "O acordo de não persecução civil poderá ser celebrado, entre outros momentos,",
-                options: {
-                    A: "apenas antes do ajuizamento da ação.",
-                    B: "apenas após a sentença de primeira instância.",
-                    C: "no momento da execução da sentença condenatória.",
-                    D: "apenas durante a fase de instrução processual.",
-                    E: "somente após o trânsito em julgado da ação.",
-                    F: "em qualquer momento, exceto na fase de execução."
-                },
-                correctAnswer: "C", // Atribuído aleatoriamente (alvo: 10 C)
-                category: "Acordo de Não Persecução Civil",
-                explanation: {
-                    article: "Art. 17-B, § 4º",
-                    transcription: "O acordo a que se refere o caput deste artigo PODERÁ ser celebrado: a) No curso da investigação de apuração do ilícito; b) No curso da ação de improbidade; ou c) No momento da execução da sentença condenatória.",
-                    justification: "O § 4º do Art. 17-B é bastante amplo quanto ao momento da celebração do acordo, permitindo que ele ocorra desde a fase de investigação até a fase de execução da sentença, incentivando a solução consensual em qualquer etapa.",
-                    page: "90"
-                }
-            },
-            { // Questão 113
-                questionNumber: 113,
-                question: "A oitiva do Tribunal de Contas competente, para fins de apuração do valor do dano a ser ressarcido em um ANPC, deveria se manifestar no prazo de 90 dias, conforme o Art. 17-B, § 3º. Este dispositivo, contudo,",
-                options: {
-                    A: "foi revogado pela Lei nº 14.230/21.",
-                    B: "teve sua eficácia suspensa pelo STF.",
-                    C: "foi declarado constitucional pelo STF.",
-                    D: "tem sua aplicação condicionada à concordância do réu.",
-                    E: "só se aplica a danos superiores a 1 milhão de reais.",
-                    F: "foi alterado para reduzir o prazo para 30 dias."
-                },
-                correctAnswer: "B", // Atribuído aleatoriamente (alvo: 10 B)
-                category: "Acordo de Não Persecução Civil",
-                explanation: {
-                    article: "Art. 17-B, § 3º (Comentários)",
-                    transcription: "O STF decidiu pela suspenção da eficácia deste dispositivo, atendendo ao pedido de medida cautelar pleiteado na Ação Direta de Inconstitucionalidade 7.236, proposta pela Associação Nacional dos Membros do Ministério Público - CONAMP.",
-                    justification: "O material de apoio informa que o parágrafo que previa a oitiva do Tribunal de Contas para apuração do valor do dano em ANPCs foi objeto de Ação Direta de Inconstitucionalidade e teve sua eficácia suspensa por decisão liminar do Supremo Tribunal Federal.",
-                    page: "90"
-                }
-            },
-            { // Questão 114
-                questionNumber: 114,
-                question: "A ilegalidade sem a presença de dolo que a qualifique, conforme o Art. 17-C, § 1º, da LIA,",
-                options: {
-                    A: "configura ato de improbidade que atenta contra os princípios.",
-                    B: "não configura ato de improbidade.",
-                    C: "configura ato de improbidade, mas com sanção atenuada.",
-                    D: "gera o dever de ressarcir o dano, mas não outras sanções.",
-                    E: "configura improbidade se o agente for reincidente.",
-                    F: "pode ser convertida em improbidade culposa."
-                },
-                correctAnswer: "B", // Atribuído aleatoriamente (alvo: 10 B)
-                category: "Sentença",
-                explanation: {
-                    article: "Art. 17-C, § 1º",
-                    transcription: "A ilegalidade SEM a presença de DOLO que a qualifique NÃO CONFIGURA ato de improbidade.",
-                    justification: "Este parágrafo reforça a exigência do elemento subjetivo dolo para a caracterização do ato de improbidade. A mera ilegalidade, ou seja, a simples desconformidade do ato com a lei, sem a intenção específica de cometer o ilícito, não é suficiente para configurar improbidade administrativa.",
-                    page: "93"
-                }
-            },
-            { // Questão 115
-                questionNumber: 115,
-                question: "Para fins de apuração do valor do ressarcimento, o Art. 18, § 3º, da LIA, determina que deverão ser descontados",
-                options: {
-                    A: "os impostos já pagos sobre o contrato.",
-                    B: "os serviços efetivamente prestados.",
-                    C: "os custos com advogados que o réu teve no processo.",
-                    D: "50% do valor do dano, a título de boa-fé.",
-                    E: "os valores bloqueados cautelarmente.",
-                    F: "nada deve ser descontado, o ressarcimento é pelo valor bruto do dano."
-                },
-                correctAnswer: "B", // Atribuído aleatoriamente (alvo: 10 B)
-                category: "Cumprimento de Sentença",
-                explanation: {
-                    article: "Art. 18, § 3º",
-                    transcription: "Para fins de apuração do valor do ressarcimento, DEVERÃO ser descontados os serviços efetivamente prestados.",
-                    justification: "A norma busca evitar o enriquecimento sem causa da Administração Pública. Se, apesar da irregularidade, parte do serviço foi efetivamente prestado e aproveitado pelo Poder Público, o valor correspondente a essa parte deve ser abatido do montante total a ser ressarcido.",
-                    page: "97"
-                }
-            },
-             { // Questão 116
-                questionNumber: 116,
-                question: "A autoridade judicial poderá determinar o afastamento do agente público do exercício do cargo, com remuneração, por um prazo máximo total (incluindo prorrogação) de",
-                options: {
-                    A: "90 dias.",
-                    B: "120 dias.",
-                    C: "180 dias.",
-                    D: "365 dias.",
-                    E: "60 dias.",
-                    F: "270 dias."
-                },
-                correctAnswer: "C", // Atribuído aleatoriamente (alvo: 10 C)
-                category: "Afastamento Cautelar",
-                explanation: {
-                    article: "Art. 20, § 2º",
-                    transcription: "O afastamento previsto no § 1º deste artigo será de ATÉ 90 DIAS, prorrogáveis UMA ÚNICA VEZ por igual prazo, mediante decisão motivada.",
-                    justification: "O parágrafo estabelece o prazo de afastamento em até 90 dias, permitindo uma única prorrogação por igual período. Portanto, o prazo máximo total que o agente pode ficar afastado é de 90 + 90 = 180 dias.",
-                    page: "101"
-                }
-            },
-            { // Questão 117
+           {
+               questionNumber: 109,
+               question: "Na ação de improbidade, o juiz, ao apreciar o pedido de indisponibilidade de bens, observará os efeitos práticos da decisão, sendo-lhe vedada a adoção de medida capaz de acarretar",
+               options: {
+                   A: "qualquer tipo de prejuízo ao réu, que tem presunção de inocência.",
+                   B: "a desvalorização dos bens que serão objeto da constrição.",
+                   C: "prejuízo à prestação de serviços públicos.",
+                   D: "a necessidade de o réu vender bens para pagar advogados.",
+                   E: "a paralisação das atividades de uma empresa privada, mesmo que não preste serviço público.",
+                   F: "a constrição de bens localizados no exterior."
+               },
+               correctAnswer: "C", // Original: C
+               category: "Medidas Cautelares",
+               explanation: {
+                   article: "Art. 16, § 12",
+                   transcription: "O juiz, ao apreciar o pedido de indisponibilidade de bens do réu a que se refere o caput deste artigo, observará os efeitos práticos da decisão, VEDADA a adoção de medida capaz de acarretar prejuízo à prestação de serviços públicos.",
+                   justification: "A lei impõe ao juiz um dever de ponderação ao decretar a indisponibilidade, proibindo que a medida cautelar cause um dano maior à coletividade, como a interrupção ou piora na prestação de um serviço público essencial.",
+                   page: "73 de 112"
+               }
+           },
+           {
+               questionNumber: 110,
+               question: "A propositura da ação de improbidade administrativa previne a competência do juízo para",
+               options: {
+                   A: "todas as ações penais que tenham o mesmo réu.",
+                   B: "todas as ações posteriormente intentadas que possuam a mesma causa de pedir ou o mesmo objeto.",
+                   C: "apenas para as ações de ressarcimento ao erário, mas não para outras ações de improbidade.",
+                   D: "todas as ações cíveis, de qualquer natureza, contra o mesmo réu.",
+                   E: "apenas se o réu for o mesmo e a causa de pedir for idêntica.",
+                   F: "qualquer ação popular que vise anular o mesmo ato administrativo."
+               },
+               correctAnswer: "B", // Original: B
+               category: "Procedimento Judicial",
+               explanation: {
+                   article: "Art. 17, § 5º",
+                   transcription: "A propositura da ação a que se refere o caput deste artigo PREVENIRÁ a competência do juízo para todas as ações posteriormente intentadas que possuam a mesma causa de pedir ou o mesmo objeto.",
+                   justification: "A regra da prevenção visa concentrar em um único juízo todas as ações que tratem do mesmo conjunto fático (causa de pedir) ou que tenham o mesmo objetivo (objeto), evitando decisões contraditórias e garantindo a economia processual.",
+                   page: "79 de 112"
+               }
+           },
+           {
+               questionNumber: 111,
+               question: "Da decisão que rejeitar questões preliminares suscitadas pelo réu em sua contestação, caberá",
+               options: {
+                   A: "apelação, ao final do processo.",
+                   B: "agravo de instrumento.",
+                   C: "mandado de segurança.",
+                   D: "recurso inominado.", // Trocado com B original
+                   E: "correição parcial.",
+                   F: "não cabe recurso, por se tratar de decisão interlocutória não agravável."
+               },
+               correctAnswer: "B", // Original: B
+               category: "Procedimento Judicial",
+               explanation: {
+                   article: "Art. 17, § 9º-A",
+                   transcription: "Da decisão que REJEITAR questões preliminares suscitadas pelo réu em sua contestação caberá AGRAVO de INSTRUMENTO.",
+                   justification: "A lei especifica o agravo de instrumento como o recurso adequado para impugnar imediatamente a decisão interlocutória que rejeita as preliminares de defesa, permitindo a revisão pelo tribunal antes da análise do mérito.",
+                   page: "83 de 112"
+               }
+           },
+           {
+               questionNumber: 112,
+               question: "O acordo de não persecução civil poderá ser celebrado, entre outros momentos,",
+               options: {
+                   A: "apenas antes do ajuizamento da ação.",
+                   B: "apenas após a sentença de primeira instância.",
+                   C: "no momento da execução da sentença condenatória.",
+                   D: "apenas durante a fase de instrução processual.",
+                   E: "somente após o trânsito em julgado da ação.",
+                   F: "em qualquer momento, exceto na fase de execução."
+               },
+               correctAnswer: "C", // Original: C
+               category: "Acordo (ANPC)",
+               explanation: {
+                   article: "Art. 17-B, § 4º",
+                   transcription: "O acordo a que se refere o caput deste artigo PODERÁ ser celebrado: a) No curso da investigação de apuração do ilícito; b) No curso da ação de improbidade; ou c) No momento da execução da sentença condenatória.",
+                   justification: "A lei é flexível quanto ao momento da celebração do acordo, permitindo que ele ocorra em diversas fases, desde a investigação preliminar até mesmo após a condenação definitiva, na fase de execução, buscando sempre a solução consensual.",
+                   page: "90 de 112"
+               }
+           },
+           {
+               questionNumber: 113,
+               question: "A oitiva do Tribunal de Contas competente, para fins de apuração do valor do dano a ser ressarcido em um ANPC, deveria se manifestar no prazo de 90 dias, conforme o Art. 17-B, § 3º. Este dispositivo, contudo,",
+               options: {
+                   A: "foi revogado pela Lei nº 14.230/21.",
+                   B: "teve sua eficácia suspensa pelo STF.",
+                   C: "foi declarado constitucional pelo STF.",
+                   D: "tem sua aplicação condicionada à concordância do réu.",
+                   E: "só se aplica a danos superiores a 1 milhão de reais.",
+                   F: "foi alterado para reduzir o prazo para 30 dias."
+               },
+               correctAnswer: "B", // Original: B
+               category: "Acordo (ANPC)",
+               explanation: {
+                   article: "Art. 17-B, § 3º (Comentários)",
+                   transcription: "O STF decidiu pela suspenção da eficácia deste dispositivo, atendendo ao pedido de medida cautelar pleiteado na Ação Direta de Inconstitucionalidade 7.236...",
+                   justification: "Conforme informado no material de apoio, o parágrafo que previa a consulta obrigatória ao Tribunal de Contas para definição do valor do dano em ANPCs foi questionado no STF e teve sua aplicabilidade suspensa liminarmente.",
+                   page: "90 de 112"
+               }
+           },
+           {
+               questionNumber: 114,
+               question: "A ilegalidade sem a presença de dolo que a qualifique, conforme o Art. 17-C, § 1º, da LIA,",
+               options: {
+                   A: "configura ato de improbidade que atenta contra os princípios.",
+                   B: "não configura ato de improbidade.",
+                   C: "configura ato de improbidade, mas com sanção atenuada.",
+                   D: "gera o dever de ressarcir o dano, mas não outras sanções.",
+                   E: "configura improbidade se o agente for reincidente.",
+                   F: "pode ser convertida em improbidade culposa."
+               },
+               correctAnswer: "B", // Original: B
+               category: "Procedimento Judicial",
+               explanation: {
+                   article: "Art. 17-C, § 1º",
+                   transcription: "A ilegalidade SEM a presença de DOLO que a qualifique NÃO CONFIGURA ato de improbidade.",
+                   justification: "Este dispositivo é um reforço fundamental da reforma de 2021: a mera ilegalidade, desacompanhada do dolo específico exigido pela lei, não é suficiente para caracterizar o ato de improbidade administrativa. É preciso comprovar a intenção ilícita.",
+                   page: "93 de 112"
+               }
+           },
+           {
+               questionNumber: 115,
+               question: "Para fins de apuração do valor do ressarcimento, o Art. 18, § 3º, da LIA, determina que deverão ser descontados",
+               options: {
+                   A: "os impostos já pagos sobre o contrato.",
+                   B: "os serviços efetivamente prestados.",
+                   C: "os custos com advogados que o réu teve no processo.",
+                   D: "50% do valor do dano, a título de boa-fé.",
+                   E: "os valores bloqueados cautelarmente.",
+                   F: "nada deve ser descontado, o ressarcimento é pelo valor bruto do dano."
+               },
+               correctAnswer: "B", // Original: B
+               category: "Sentença e Execução",
+               explanation: {
+                   article: "Art. 18, § 3º",
+                   transcription: "Para fins de apuração do valor do ressarcimento, DEVERÃO ser descontados os serviços efetivamente prestados.",
+                   justification: "A lei impede o enriquecimento sem causa da Administração. Se, mesmo diante da irregularidade que gerou o dano, houve a prestação efetiva de serviços que foram aproveitados pelo Poder Público, o valor correspondente a esses serviços deve ser abatido do montante a ser ressarcido.",
+                   page: "97 de 112"
+               }
+           },
+           {
+               questionNumber: 116,
+               question: "A autoridade judicial poderá determinar o afastamento do agente público do exercício do cargo, com remuneração, por um prazo máximo total (incluindo prorrogação) de",
+               options: {
+                   A: "90 dias.",
+                   B: "120 dias.",
+                   C: "180 dias.",
+                   D: "365 dias.",
+                   E: "60 dias.",
+                   F: "270 dias."
+               },
+               correctAnswer: "C", // Original: C
+               category: "Procedimento Judicial",
+               explanation: {
+                   article: "Art. 20, § 2º",
+                   transcription: "O afastamento previsto no § 1º deste artigo será de ATÉ 90 DIAS, prorrogáveis UMA ÚNICA VEZ por igual prazo, mediante decisão motivada.",
+                   justification: "A lei estabelece um prazo inicial de até 90 dias para o afastamento cautelar, permitindo uma única prorrogação por mais 90 dias. A soma dos dois períodos resulta no prazo máximo total de 180 dias.",
+                   page: "101 de 112"
+               }
+           },
+            {
                 questionNumber: 117,
                 question: "A absolvição cível ou penal produzirá efeitos em relação à ação de improbidade quando concluir pela",
                 options: {
@@ -768,16 +760,16 @@
                     E: "existência de excludente de culpabilidade.",
                     F: "anulação do processo por vício formal."
                 },
-                correctAnswer: "C", // Atribuído aleatoriamente (alvo: 10 C)
-                category: "Independência das Instâncias",
+                correctAnswer: "C", // Original: C
+                category: "Disposições Penais",
                 explanation: {
                     article: "Art. 21, § 3º",
                     transcription: "As SENTENÇAS CIVIS e PENAIS produzirão efeitos em relação à ação de improbidade QUANDO concluírem pela: Inexistência da conduta; ou Negativa da autoria.",
-                    justification: "O § 3º do Art. 21 estabelece as hipóteses de comunicação entre as instâncias. A decisão na esfera cível ou penal vinculará a esfera de improbidade apenas quando negar categoricamente a existência do fato (conduta) ou afastar a autoria do réu sobre aquele fato.",
-                    page: "105"
+                    justification: "A independência das instâncias não é absoluta. Se a esfera cível ou penal afirmar categoricamente que o fato não existiu ou que o réu não foi o autor, essa decisão impede a condenação por improbidade, pois falta a base fática.",
+                    page: "105 de 112"
                 }
             },
-            { // Questão 118
+            {
                 questionNumber: 118,
                 question: "O Ministério Público, para apurar ilícito previsto na LIA, poderá, entre outras medidas,",
                 options: {
@@ -788,96 +780,96 @@
                     E: "proibir o investigado de se ausentar do país.",
                     F: "julgar administrativamente a conduta e arquivar o caso."
                 },
-                correctAnswer: "B", // Atribuído aleatoriamente (alvo: 10 B)
-                category: "Procedimento Investigatório (MP)",
+                correctAnswer: "B", // Original: B
+                category: "Procedimento Investigatório",
                 explanation: {
                     article: "Art. 22",
                     transcription: "Para apurar qualquer ilícito previsto nesta Lei, o Ministério Público [...] PODERÁ INSTAURAR inquérito civil ou procedimento investigativo assemelhado e REQUISITAR a instauração de inquérito policial.",
-                    justification: "O Art. 22 descreve os poderes investigatórios do Ministério Público na apuração de atos de improbidade, conferindo-lhe a atribuição de instaurar diretamente o inquérito civil ou, caso entenda necessário, requisitar à autoridade policial a instauração de inquérito policial.",
-                    page: "106"
+                    justification: "O Art. 22 confere ao MP poderes investigatórios próprios, como a instauração do inquérito civil, e também a faculdade de requisitar a atuação da polícia judiciária por meio do inquérito policial.",
+                    page: "106 de 112"
                 }
             },
-            { // Questão 119
-                questionNumber: 119,
-                question: "No âmbito do procedimento investigatório para apurar improbidade, será garantido ao investigado a oportunidade de",
-                options: {
-                    A: "ser acompanhado por um defensor público em todos os atos.",
-                    B: "arrolar até 8 testemunhas de defesa.",
-                    C: "manifestação por escrito e de juntada de documentos.",
-                    D: "permanecer em silêncio, que não poderá ser usado contra si.",
-                    E: "ter acesso a todos os documentos, inclusive os de diligências em andamento.",
-                    F: "requerer a suspeição do membro do Ministério Público que preside a investigação."
-                },
-                correctAnswer: "C", // Atribuído aleatoriamente (alvo: 10 C)
-                category: "Procedimento Investigatório (MP)",
-                explanation: {
-                    article: "Art. 22, Parágrafo único",
-                    transcription: "Na apuração dos ilícitos previstos nesta Lei, SERÁ GARANTIDO ao investigado a oportunidade de manifestação POR ESCRITO e de JUNTADA de DOCUMENTOS que: a) Comprovem suas alegações; e b) Auxiliem na elucidação dos fatos.",
-                    justification: "O parágrafo único do Art. 22, embora não preveja uma ampla defesa completa na fase de inquérito (que é inquisitorial), garante ao investigado um contraditório mínimo, permitindo que ele se manifeste por escrito e apresente documentos para sua defesa.",
-                    page: "107"
-                }
-            },
-             { // Questão 120
-                questionNumber: 120,
-                question: "Em caso de continuidade de ilícito, na unificação de sanções, o juiz promoverá a maior sanção aplicada, aumentada de um terço, ou a soma das penas, o que for",
-                options: {
-                    A: "mais benéfico ao réu.",
-                    B: "mais benéfico ao erário.",
-                    C: "mais rápido de executar.",
-                    D: "decidido pelo Ministério Público.",
-                    E: "mais proporcional à gravidade dos fatos.",
-                    F: "a média aritmética das penas."
-                },
-                correctAnswer: "A", // Atribuído aleatoriamente (alvo: 10 A)
-                category: "Unificação de Sanções",
-                explanation: {
-                    article: "Art. 18-A, I",
-                    transcription: "No caso de continuidade de ilícito, o juiz promoverá a MAIOR sanção aplicada, AUMENTADA de 1/3, OU a SOMA das penas, o que for mais benéfico AO RÉU;",
-                    justification: "O inciso I do Art. 18-A estabelece as regras para unificação de penas em caso de crime continuado, oferecendo duas opções de cálculo (exasperação ou soma) e determinando que o juiz deve aplicar aquela que resultar em uma sanção final menor, ou seja, a mais benéfica ao condenado.",
-                    page: "53"
-                }
-            },
-            { // Questão 121
-                questionNumber: 121,
-                question: "Um agente público, dolosamente, incorpora ao seu patrimônio verbas integrantes do acervo patrimonial de uma autarquia. A conduta se amolda ao Art. 9º, XI, da LIA. A sanção de proibição de contratar com o poder público, nesse caso, será de prazo não superior a",
-                options: {
-                    A: "4 anos.",
-                    B: "12 anos.",
-                    C: "14 anos.",
-                    D: "20 anos.",
-                    E: "8 anos.",
-                    F: "5 anos."
-                },
-                correctAnswer: "C", // Atribuído aleatoriamente (alvo: 10 C)
-                category: "Sanções",
-                explanation: {
-                    article: "Art. 12, I",
-                    transcription: "I - NA HIPÓTESE DO ART. 9º DESTA LEI, [...] proibição de contratar com o poder público [...] pelo prazo NÃO superior a 14 ANOS;",
-                    justification: "A conduta descrita é de enriquecimento ilícito (Art. 9º). Para essa modalidade, o Art. 12, I, prevê que a sanção de proibição de contratar com o poder público terá um prazo máximo de 14 anos.",
-                    page: "47"
-                }
-            },
-            { // Questão 122
-                questionNumber: 122,
-                question: "Um servidor público, com o intuito de ocultar irregularidades, dolosamente deixa de prestar contas de recursos que estavam sob sua responsabilidade, embora dispusesse de todas as condições para fazê-lo. Essa conduta caracteriza ato de improbidade que",
-                options: {
-                    A: "causa lesão ao erário, presumindo-se o desvio dos recursos.",
-                    B: "atenta contra os princípios da administração pública (Art. 11, VI).",
-                    C: "importa enriquecimento ilícito, pois ele se apropria do dever de transparência.",
-                    D: "não configura improbidade, mas apenas falta disciplinar de natureza leve.",
-                    E: "atenta contra os princípios, mas apenas se as contas forem reprovadas pelo Tribunal de Contas.",
-                    F: "causa lesão ao erário, pelo custo da tomada de contas especial que será instaurada."
-                },
-                correctAnswer: "B", // Atribuído aleatoriamente (alvo: 10 B)
-                category: "Violação de Princípios",
-                explanation: {
-                    article: "Art. 11, VI",
-                    transcription: "VI - DEIXAR DE PRESTAR contas quando esteja obrigado a fazê-lo, DESDE QUE disponha das condições para isso, COM VISTAS a ocultar irregularidades;",
-                    justification: "A recusa dolosa em prestar contas, quando existe a obrigação e as condições para tal, com a finalidade específica de esconder irregularidades, é uma conduta que viola os deveres de transparência e legalidade, sendo expressamente tipificada no Art. 11, VI.",
-                    page: "37"
-                }
-            },
-             { // Questão 123
+           {
+               questionNumber: 119,
+               question: "No âmbito do procedimento investigatório para apurar improbidade, será garantido ao investigado a oportunidade de",
+               options: {
+                   A: "ser acompanhado por um defensor público em todos os atos.",
+                   B: "arrolar até 8 testemunhas de defesa.",
+                   C: "manifestação por escrito e de juntada de documentos.",
+                   D: "permanecer em silêncio, que não poderá ser usado contra si.",
+                   E: "ter acesso a todos os documentos, inclusive os de diligências em andamento.",
+                   F: "requerer a suspeição do membro do Ministério Público que preside a investigação."
+               },
+               correctAnswer: "C", // Original: C
+               category: "Procedimento Investigatório",
+               explanation: {
+                   article: "Art. 22, Parágrafo único",
+                   transcription: "Na apuração dos ilícitos previstos nesta Lei, SERÁ GARANTIDO ao investigado a oportunidade de manifestação POR ESCRITO e de JUNTADA de DOCUMENTOS que: a) Comprovem suas alegações; e b) Auxiliem na elucidação dos fatos.",
+                   justification: "Embora o inquérito civil seja inquisitorial, a lei assegura ao investigado um direito mínimo de defesa, permitindo que apresente sua versão dos fatos por escrito e junte documentos que considere relevantes para sua defesa.",
+                   page: "107 de 112"
+               }
+           },
+           {
+               questionNumber: 120,
+               question: "Em caso de continuidade de ilícito, na unificação de sanções, o juiz promoverá a maior sanção aplicada, aumentada de um terço, ou a soma das penas, o que for",
+               options: {
+                   A: "mais benéfico ao réu.",
+                   B: "mais benéfico ao erário.",
+                   C: "mais rápido de executar.",
+                   D: "decidido pelo Ministério Público.", // Trocado com A original
+                   E: "mais proporcional à gravidade dos fatos.",
+                   F: "a média aritmética das penas."
+               },
+               correctAnswer: "A", // Original: A
+               category: "Sanções",
+               explanation: {
+                   article: "Art. 18-A, I",
+                   transcription: "No caso de continuidade de ilícito, o juiz promoverá a MAIOR sanção aplicada, AUMENTADA de 1/3, OU a SOMA das penas, o que for mais benéfico AO RÉU;",
+                   justification: "Ao unificar as penas por ilícitos continuados, a lei adota um critério favorável ao réu. O juiz deve calcular a pena das duas formas (exasperação da maior ou soma de todas) e aplicar o resultado que for menor.",
+                   page: "53 de 112"
+               }
+           },
+           {
+               questionNumber: 121,
+               question: "Um agente público, dolosamente, incorpora ao seu patrimônio verbas integrantes do acervo patrimonial de uma autarquia. A conduta se amolda ao Art. 9º, XI, da LIA. A sanção de proibição de contratar com o poder público, nesse caso, será de prazo não superior a",
+               options: {
+                   A: "4 anos.",
+                   B: "12 anos.",
+                   C: "14 anos.",
+                   D: "20 anos.",
+                   E: "8 anos.",
+                   F: "5 anos."
+               },
+               correctAnswer: "C", // Original: C
+               category: "Sanções",
+               explanation: {
+                   article: "Art. 12, I",
+                   transcription: "I - NA HIPÓTESE DO ART. 9º DESTA LEI, [...] proibição de contratar com o poder público [...] pelo prazo NÃO superior a 14 ANOS;",
+                   justification: "A incorporação indevida de verbas públicas é um ato de enriquecimento ilícito (Art. 9º). Para essa modalidade, o Art. 12, I, estabelece que a proibição de contratar com o poder público pode chegar a até 14 anos.",
+                   page: "47 de 112"
+               }
+           },
+           {
+               questionNumber: 122,
+               question: "Um servidor público, com o intuito de ocultar irregularidades, dolosamente deixa de prestar contas de recursos que estavam sob sua responsabilidade, embora dispusesse de todas as condições para fazê-lo. Essa conduta caracteriza ato de improbidade que",
+               options: {
+                   A: "causa lesão ao erário, presumindo-se o desvio dos recursos.",
+                   B: "atenta contra os princípios da administração pública (Art. 11, VI).",
+                   C: "importa enriquecimento ilícito, pois ele se apropria do dever de transparência.",
+                   D: "não configura improbidade, mas apenas falta disciplinar de natureza leve.",
+                   E: "atenta contra os princípios, mas apenas se as contas forem reprovadas pelo Tribunal de Contas.",
+                   F: "causa lesão ao erário, pelo custo da tomada de contas especial que será instaurada."
+               },
+               correctAnswer: "B", // Original: B
+               category: "Violação de Princípios",
+               explanation: {
+                   article: "Art. 11, VI",
+                   transcription: "VI - DEIXAR DE PRESTAR contas quando esteja obrigado a fazê-lo, DESDE QUE disponha das condições para isso, COM VISTAS a ocultar irregularidades;",
+                   justification: "A omissão dolosa no dever de prestar contas, com a finalidade específica de esconder irregularidades, viola os princípios da legalidade, moralidade e transparência, sendo tipificada expressamente no Art. 11, VI.",
+                   page: "37 de 112"
+               }
+           },
+            {
                 questionNumber: 123,
                 question: "A indisponibilidade de bens, segundo o Art. 16, § 10, da LIA, recairá sobre bens que assegurem exclusivamente o integral ressarcimento do dano ao erário, não incidindo sobre",
                 options: {
@@ -888,16 +880,16 @@
                     E: "bens localizados no exterior, que dependem de cooperação internacional.",
                     F: "o bem de família, mesmo que adquirido com o produto do ilícito."
                 },
-                correctAnswer: "B", // Atribuído aleatoriamente (alvo: 10 B)
+                correctAnswer: "B", // Original: B
                 category: "Medidas Cautelares",
                 explanation: {
                     article: "Art. 16, § 10",
                     transcription: "A indisponibilidade recairá sobre bens que assegurem EXCLUSIVAMENTE o integral ressarcimento do dano ao erário, SEM INCIDIR sobre os valores a serem eventualmente aplicados a título de multa civil ou sobre acréscimo patrimonial decorrente de atividade LÍCITA.",
-                    justification: "A reforma da lei restringiu o alcance da medida cautelar de indisponibilidade de bens. Agora, ela serve apenas para garantir a reparação do dano ao erário ou a devolução do enriquecimento ilícito, não podendo ser usada para acautelar o futuro pagamento de multa civil, que tem natureza de sanção.",
-                    page: "71"
+                    justification: "A lei limitou a finalidade da indisponibilidade de bens: ela só pode ser usada para garantir a reparação do dano ou a devolução do enriquecimento ilícito. O bloqueio não pode ser estendido para assegurar o pagamento futuro da multa civil, que tem natureza de sanção.",
+                    page: "71 de 112"
                 }
             },
-            { // Questão 124
+            {
                 questionNumber: 124,
                 question: "Se houver mais de um réu na ação de improbidade, a somatória dos valores declarados indisponíveis",
                 options: {
@@ -908,96 +900,96 @@
                     E: "será individual para cada réu, com base no valor do dano total.",
                     F: "dependerá da capacidade econômica de cada um dos réus."
                 },
-                correctAnswer: "B", // Atribuído aleatoriamente (alvo: 10 B)
+                correctAnswer: "B", // Original: B
                 category: "Medidas Cautelares",
                 explanation: {
                     article: "Art. 16, § 5º",
                     transcription: "Se houver MAIS de UM RÉU na ação, a somatória dos valores declarados indisponíveis NÃO PODERÁ superar o montante indicado na petição inicial como dano ao erário ou como enriquecimento ilícito.",
-                    justification: "O parágrafo veda que a indisponibilidade de bens seja decretada de forma solidária contra os réus, de modo que a soma dos bens bloqueados de todos os envolvidos não pode ultrapassar o valor total do dano ou do enriquecimento ilícito apurado, evitando uma constrição patrimonial excessiva.",
-                    page: "69"
+                    justification: "Para evitar excesso na medida cautelar, a lei estabelece que o valor total bloqueado, considerando todos os réus, não pode exceder o valor do prejuízo ou da vantagem indevida apontado na inicial. A divisão do bloqueio entre os réus deve respeitar esse limite global.",
+                    page: "69 de 112"
                 }
             },
-            { // Questão 125
-                questionNumber: 125,
-                question: "A substituição da indisponibilidade de bens por caução idônea, fiança bancária ou seguro-garantia judicial",
-                options: {
-                    A: "é vedada pela lei, por se tratar de medida de interesse público.",
-                    B: "pode ser determinada de ofício pelo juiz, para proteger o réu.",
-                    C: "é permitida, a requerimento do réu.",
-                    D: "só é permitida após a sentença de primeira instância.",
-                    E: "é permitida, mas apenas para pessoas jurídicas.",
-                    F: "depende de concordância expressa do Ministério Público."
-                },
-                correctAnswer: "C", // Atribuído aleatoriamente (alvo: 10 C)
-                category: "Medidas Cautelares",
-                explanation: {
-                    article: "Art. 16, § 6º",
-                    transcription: "O valor da indisponibilidade CONSIDERARÁ a estimativa de dano indicada na petição inicial, PERMITIDA a sua SUBSTITUIÇÃO por caução idônea, por fiança bancária ou por seguro-garantia judicial, A REQUERIMENTO do RÉU [...]",
-                    justification: "A lei faculta ao réu, que teve seus bens tornados indisponíveis, requerer ao juiz a substituição dessa medida por outra garantia financeira idônea, como caução, fiança bancária ou seguro-garantia. Essa medida visa mitigar os efeitos da indisponibilidade, especialmente para empresas.",
-                    page: "69"
-                }
-            },
-             { // Questão 126
-                questionNumber: 126,
-                question: "Para que seja decretada a indisponibilidade de bens de um terceiro, que não é agente público, a lei exige",
-                options: {
-                    A: "a demonstração de que ele tinha conhecimento do ato ilícito.",
-                    B: "a demonstração de sua efetiva concorrência para os atos ilícitos apurados.",
-                    C: "que ele seja parente até terceiro grau do agente público envolvido.",
-                    D: "que ele tenha se beneficiado indiretamente do ato.",
-                    E: "a instauração de um incidente de desconsideração da personalidade jurídica.",
-                    F: "que ele também figure como réu na ação penal correspondente."
-                },
-                correctAnswer: "B", // Atribuído aleatoriamente (alvo: 10 B)
-                category: "Medidas Cautelares",
-                explanation: {
-                    article: "Art. 16, § 7º",
-                    transcription: "A indisponibilidade de bens de TERCEIRO DEPENDERÁ da demonstração da sua efetiva concorrência para os atos ilícitos apurados [...]",
-                    justification: "A medida cautelar de indisponibilidade de bens só pode atingir um terceiro (particular) se houver prova de sua participação efetiva no ato de improbidade, não bastando o mero benefício ou conhecimento do ilícito.",
-                    page: "70"
-                }
-            },
-             { // Questão 127
-                questionNumber: 127,
-                question: "A ação de improbidade administrativa, segundo o Art. 17, § 19, III, não admite o ajuizamento de mais de uma ação pelo mesmo fato. Conflitos de atribuições entre membros de Ministérios Públicos distintos serão dirimidos pelo",
-                options: {
-                    A: "Superior Tribunal de Justiça.",
-                    B: "Conselho Nacional de Justiça.",
-                    C: "Conselho Nacional do Ministério Público.",
-                    D: "Procurador-Geral da República.",
-                    E: "Supremo Tribunal Federal.",
-                    F: "juiz da causa, que decidirá qual MP tem a atribuição."
-                },
-                correctAnswer: "C", // Atribuído aleatoriamente (alvo: 10 C)
-                category: "Processo Judicial",
-                explanation: {
-                    article: "Art. 17, § 19, III",
-                    transcription: "NÃO SE APLICAM na AÇÃO de IMPROBIDADE ADMINISTRATIVA: [...] III - O ajuizamento de mais de uma ação de improbidade administrativa pelo mesmo fato, competindo ao Conselho Nacional do Ministério Público dirimir conflitos de atribuições entre membros de Ministérios Públicos distintos;",
-                    justification: "Para evitar a litispendência (mais de uma ação sobre o mesmo fato), a lei estabelece que eventuais conflitos sobre qual Ministério Público (de diferentes estados ou ramos) deve atuar no caso serão resolvidos pelo órgão de cúpula da instituição, o Conselho Nacional do Ministério Público (CNMP).",
-                    page: "86"
-                }
-            },
-            { // Questão 128
-                questionNumber: 128,
-                question: "A assessoria jurídica que emitiu parecer atestando a legalidade prévia de atos que se tornaram objeto de ação de improbidade, conforme o Art. 17, § 20, e a decisão do STF,",
-                options: {
-                    A: "ficará obrigada a defender judicialmente o administrador público.",
-                    B: "não tem obrigatoriedade de defesa, mas os órgãos da Advocacia Pública podem autorizar essa representação.",
-                    C: "responderá solidariamente com o administrador pelo ato de improbidade.",
-                    D: "fica impedida de atuar no caso, por conflito de interesses.",
-                    E: "tem o dever de atuar como assistente de acusação, ao lado do Ministério Público.",
-                    F: "será automaticamente incluída no polo passivo da ação de improbidade."
-                },
-                correctAnswer: "B", // Atribuído aleatoriamente (alvo: 10 B)
-                category: "Processo Judicial",
-                explanation: {
-                    article: "Art. 17, § 20 (Comentários)",
-                    transcription: "NÃO EXISTE 'OBRIGATORIEDADE DE DEFESA JUDICIAL'; havendo, porém, a possibilidade dos órgãos da Advocacia Pública autorizarem a realização dessa representação judicial [...]",
-                    justification: "O material explica que o STF, ao analisar a constitucionalidade do dispositivo, afastou o caráter obrigatório da defesa. Assim, não há um dever absoluto, mas sim uma possibilidade de que a Advocacia Pública autorize que a assessoria que deu o parecer realize a defesa do gestor.",
-                    page: "78"
-                }
-            },
-            { // Questão 129
+           {
+               questionNumber: 125,
+               question: "A substituição da indisponibilidade de bens por caução idônea, fiança bancária ou seguro-garantia judicial",
+               options: {
+                   A: "é vedada pela lei, por se tratar de medida de interesse público.",
+                   B: "pode ser determinada de ofício pelo juiz, para proteger o réu.",
+                   C: "é permitida, a requerimento do réu.",
+                   D: "só é permitida após a sentença de primeira instância.",
+                   E: "é permitida, mas apenas para pessoas jurídicas.",
+                   F: "depende de concordância expressa do Ministério Público."
+               },
+               correctAnswer: "C", // Original: C
+               category: "Medidas Cautelares",
+               explanation: {
+                   article: "Art. 16, § 6º",
+                   transcription: "O valor da indisponibilidade CONSIDERARÁ a estimativa de dano indicada na petição inicial, PERMITIDA a sua SUBSTITUIÇÃO por caução idônea, por fiança bancária ou por seguro-garantia judicial, A REQUERIMENTO do RÉU [...]",
+                   justification: "A lei permite que o réu solicite a substituição da indisponibilidade por outra forma de garantia que seja suficiente para assegurar o ressarcimento, como uma caução em dinheiro, fiança bancária ou seguro. Isso pode ser menos gravoso, especialmente para empresas.",
+                   page: "69 de 112"
+               }
+           },
+           {
+               questionNumber: 126,
+               question: "Para que seja decretada a indisponibilidade de bens de um terceiro, que não é agente público, a lei exige",
+               options: {
+                   A: "a demonstração de que ele tinha conhecimento do ato ilícito.",
+                   B: "a demonstração de sua efetiva concorrência para os atos ilícitos apurados.",
+                   C: "que ele seja parente até terceiro grau do agente público envolvido.",
+                   D: "que ele tenha se beneficiado indiretamente do ato.", // Trocado com B original
+                   E: "a instauração de um incidente de desconsideração da personalidade jurídica.",
+                   F: "que ele também figure como réu na ação penal correspondente."
+               },
+               correctAnswer: "B", // Original: B
+               category: "Medidas Cautelares",
+               explanation: {
+                   article: "Art. 16, § 7º",
+                   transcription: "A indisponibilidade de bens de TERCEIRO DEPENDERÁ da demonstração da sua efetiva concorrência para os atos ilícitos apurados [...]",
+                   justification: "Atingir o patrimônio de um terceiro com a medida cautelar é excepcional. A lei exige prova de que esse terceiro não foi apenas um beneficiário passivo, mas que efetivamente concorreu (participou) para a prática do ato de improbidade.",
+                   page: "70 de 112"
+               }
+           },
+           {
+               questionNumber: 127,
+               question: "A ação de improbidade administrativa, segundo o Art. 17, § 19, III, não admite o ajuizamento de mais de uma ação pelo mesmo fato. Conflitos de atribuições entre membros de Ministérios Públicos distintos serão dirimidos pelo",
+               options: {
+                   A: "Superior Tribunal de Justiça.",
+                   B: "Conselho Nacional de Justiça.",
+                   C: "Conselho Nacional do Ministério Público.",
+                   D: "Procurador-Geral da República.",
+                   E: "Supremo Tribunal Federal.",
+                   F: "juiz da causa, que decidirá qual MP tem a atribuição."
+               },
+               correctAnswer: "C", // Original: C
+               category: "Procedimento Judicial",
+               explanation: {
+                   article: "Art. 17, § 19, III",
+                   transcription: "NÃO SE APLICAM na AÇÃO de IMPROBIDADE ADMINISTRATIVA: [...] III - O ajuizamento de mais de uma ação de improbidade administrativa pelo mesmo fato, competindo ao Conselho Nacional do Ministério Público dirimir conflitos de atribuições entre membros de Ministérios Públicos distintos;",
+                   justification: "A lei veda a litispendência e estabelece que o órgão responsável por decidir qual unidade do Ministério Público é a competente para atuar em caso de conflito (positivo ou negativo) é o Conselho Nacional do Ministério Público (CNMP).",
+                   page: "86 de 112"
+               }
+           },
+           {
+               questionNumber: 128,
+               question: "A assessoria jurídica que emitiu parecer atestando a legalidade prévia de atos que se tornaram objeto de ação de improbidade, conforme o Art. 17, § 20, e a decisão do STF,",
+               options: {
+                   A: "ficará obrigada a defender judicialmente o administrador público.",
+                   B: "não tem obrigatoriedade de defesa, mas os órgãos da Advocacia Pública podem autorizar essa representação.",
+                   C: "responderá solidariamente com o administrador pelo ato de improbidade.",
+                   D: "fica impedida de atuar no caso, por conflito de interesses.",
+                   E: "tem o dever de atuar como assistente de acusação, ao lado do Ministério Público.",
+                   F: "será automaticamente incluída no polo passivo da ação de improbidade."
+               },
+               correctAnswer: "B", // Original: B
+               category: "Procedimento Judicial",
+               explanation: {
+                   article: "Art. 17, § 20 (Comentários)",
+                   transcription: "NÃO EXISTE 'OBRIGATORIEDADE DE DEFESA JUDICIAL'; havendo, porém, a possibilidade dos órgãos da Advocacia Pública autorizarem a realização dessa representação judicial [...]",
+                   justification: "O STF afastou a obrigatoriedade de defesa prevista originalmente no dispositivo. Assim, a assessoria que deu o parecer não é automaticamente obrigada a defender o gestor, mas a Advocacia Pública pode autorizar que ela o faça.",
+                   page: "78 de 112"
+               }
+           },
+            {
                 questionNumber: 129,
                 question: "A sanção de proibição de contratar com o poder público, no caso de ato de improbidade que atenta contra os princípios da administração pública, é de prazo não superior a",
                 options: {
@@ -1008,441 +1000,439 @@
                     E: "4 anos.",
                     F: "2 anos."
                 },
-                correctAnswer: "E", // Atribuído aleatoriamente (alvo: 10 E)
+                correctAnswer: "E", // Original: E
                 category: "Sanções",
                 explanation: {
                     article: "Art. 12, III",
                     transcription: "III - NA HIPÓTESE DO ART. 11 DESTA LEI, [...] proibição de contratar com o poder público [...] pelo prazo não superior a 4 ANOS;",
-                    justification: "Para a modalidade de improbidade por violação de princípios (Art. 11), que é considerada a de menor gravidade, o inciso III do Art. 12 estabelece o prazo máximo de 4 anos para a sanção de proibição de contratar com o poder público.",
-                    page: "47"
+                    justification: "Para a modalidade de violação de princípios (Art. 11), considerada a menos grave, a sanção de proibição de contratar tem o prazo máximo de 4 anos, conforme Art. 12, III.",
+                    page: "47 de 112"
                 }
             },
-            { // Questão 130
+            {
                 questionNumber: 130,
                 question: "Um servidor público, dolosamente, age de forma ilícita na arrecadação de um tributo, causando prejuízo ao erário. A conduta está tipificada no Art. 10, X, da LIA. A reforma de 2021 alterou este inciso, substituindo a conduta de agir \"negligentemente\" por",
                 options: {
                     A: "\"culposamente\".",
                     B: "\"imprudentemente\".",
                     C: "\"ilicitamente\".",
-                    D: "\"dolosamente\".", // Adicionado para ter 6 opções
-                    E: "\"sem zelo\".",      // Adicionado para ter 6 opções
-                    F: "\"com imperícia\"."  // Adicionado para ter 6 opções
+                    D: "\"imperitamente\".", // Opção D adicionada para balancear
+                    E: "\"indevidamente\".", // Opção E adicionada para balancear
+                    F: "\"fraudulentamente\".", // Opção F adicionada para balancear
                 },
-                correctAnswer: "C", // Mantido como C, conforme gabarito
+                correctAnswer: "C", // Original: C
                 category: "Lesão ao Erário",
                 explanation: {
                     article: "Art. 10, X",
                     transcription: "X - AGIR ILICITAMENTE na arrecadação de tributo ou de renda, bem como no que diz respeito à conservação do patrimônio público;",
-                    justification: "O material destaca que a reforma de 2021 substituiu o advérbio \"negligentemente\" por \"ilicitamente\" no inciso X do Art. 10. Essa alteração foi crucial para alinhar o dispositivo à nova regra geral da lei, que extinguiu a modalidade culposa de improbidade e passou a exigir dolo (a intenção de praticar o ilícito) para todas as condutas.",
-                    page: "28"
+                    justification: "A alteração do termo 'negligentemente' para 'ilicitamente' no Art. 10, X, foi fundamental para adequar o inciso à exigência geral de dolo trazida pela reforma, eliminando a possibilidade de responsabilização por mera negligência (culpa).",
+                    page: "28 de 112"
                 }
             },
-            { // Questão 131
-                questionNumber: 131,
-                question: "O inquérito civil para apuração do ato de improbidade, conforme o Art. 23, § 2º, da LIA, deverá ser concluído no prazo de",
-                 options: {
-                    A: "180 dias corridos, improrrogáveis.",
-                    B: "1 ano, contado em dias úteis, prorrogável uma única vez por igual período.",
-                    C: "365 dias corridos, prorrogável uma única vez por igual período.",
-                    D: "2 anos, sem possibilidade de prorrogação.",
-                    E: "90 dias, prorrogáveis sucessivamente, desde que de forma fundamentada.",
-                    F: "365 dias corridos, improrrogáveis, sob pena de arquivamento."
-                },
-                correctAnswer: "C", // Atribuído aleatoriamente (alvo: 10 C)
-                category: "Prescrição",
-                explanation: {
-                    article: "Art. 23, § 2º",
-                    transcription: "O inquérito civil para apuração do ato de improbidade será concluído no prazo de 365 DIAS CORRIDOS, prorrogável UMA ÚNICA VEZ por IGUAL período, mediante ato fundamentado SUBMETIDO à revisão da instância competente do órgão ministerial, conforme dispuser a respectiva lei orgânica.",
-                    justification: "A lei estabelece um prazo definido para a conclusão da fase investigatória no âmbito do Ministério Público, visando a celeridade. O prazo é de 1 ano (365 dias corridos), com a possibilidade de uma única prorrogação por mais 1 ano, mediante ato fundamentado e submetido à revisão da instância superior do MP.",
-                    page: "108"
-                }
-            },
-            { // Questão 132
-                questionNumber: 132,
-                question: "Encerrado o prazo para a conclusão do inquérito civil, e não sendo caso de arquivamento, a ação de improbidade deverá ser proposta no prazo de",
-                options: {
-                    A: "10 dias.",
-                    B: "15 dias.",
-                    C: "30 dias.",
-                    D: "60 dias.",
-                    E: "90 dias.",
-                    F: "5 dias."
-                },
-                correctAnswer: "C", // Atribuído aleatoriamente (alvo: 10 C)
-                category: "Prescrição",
-                explanation: {
-                    article: "Art. 23, § 3º",
-                    transcription: "Encerrado o prazo previsto no § 2º deste artigo, a ação DEVERÁ ser proposta no prazo de 30 DIAS, SE não for caso de arquivamento do inquérito civil.",
-                    justification: "A lei estabelece um prazo subsequente à finalização do inquérito civil para que o Ministério Público promova o ajuizamento da ação. Esse prazo é de 30 dias, a não ser que o MP opte por arquivar a investigação.",
-                    page: "108"
-                }
-            },
-            { // Questão 133
-                questionNumber: 133,
-                question: "Em um processo de improbidade com múltiplos réus, a suspensão ou a interrupção da prescrição que atinge um deles, de acordo com o Art. 23, § 6º, da LIA,",
-                options: {
-                    A: "produz efeitos apenas para o réu atingido.",
-                    B: "produz efeitos relativamente a todos os que concorreram para a prática do ato.",
-                    C: "só produz efeitos para os demais se houver decisão judicial expressa nesse sentido.",
-                    D: "suspende o prazo para todos, mas a interrupção é individual.",
-                    E: "interrompe o prazo para todos, mas a suspensão é individual.",
-                    F: "não produz efeitos para os demais réus."
-                },
-                correctAnswer: "B", // Atribuído aleatoriamente (alvo: 10 B)
-                category: "Prescrição",
-                explanation: {
-                    article: "Art. 23, § 6º",
-                    transcription: "A suspensão e a interrupção da prescrição produzem efeitos relativamente A TODOS os que CONCORRERAM para a prática do ato de improbidade.",
-                    justification: "Em caso de concurso de agentes, a lei determina que a causa de suspensão ou interrupção da prescrição é comunicável, ou seja, estende-se a todos os que concorreram para o ato ilícito, garantindo um tratamento isonômico no que tange à contagem do prazo prescricional.",
-                    page: "110"
-                }
-            },
-            { // Questão 134
-                questionNumber: 134,
-                question: "O reconhecimento da prescrição intercorrente da pretensão sancionadora pelo juiz ou tribunal, seja de ofício ou a requerimento,",
-                options: {
-                    A: "prescinde da oitiva do Ministério Público.",
-                    B: "deverá ocorrer depois de ouvido o Ministério Público.",
-                    C: "só pode ocorrer a requerimento do réu.",
-                    D: "não pode ser reconhecida de ofício.",
-                    E: "deve ocorrer antes da sentença.",
-                    F: "só pode ser reconhecida pelo tribunal, em grau de recurso."
-                },
-                correctAnswer: "B", // Atribuído aleatoriamente (alvo: 10 B)
-                category: "Prescrição",
-                explanation: {
-                    article: "Art. 23, § 8º",
-                    transcription: "O juiz ou o tribunal, DEPOIS de ouvido o Ministério Público, deverá, de ofício ou a requerimento da parte interessada, reconhecer a PRESCRIÇÃO INTERCORRENTE da pretensão sancionadora e decretá-la de IMEDIATO...",
-                    justification: "O dispositivo legal estabelece como procedimento obrigatório, antes da decretação da prescrição intercorrente, a oitiva prévia do Ministério Público. Essa medida garante o contraditório, permitindo que o autor da ação se manifeste sobre a ocorrência ou não da prescrição no curso do processo.",
-                    page: "110"
-                }
-            },
-             { // Questão 135
-                questionNumber: 135,
-                question: "No que se refere às despesas processuais em ações e acordos regidos pela Lei de Improbidade Administrativa, a legislação estabelece que",
-                options: {
-                    A: "o autor deverá adiantar as custas, que serão ressarcidas ao final.",
-                    B: "não haverá adiantamento de custas, de preparo, de emolumentos ou de quaisquer outras despesas.",
-                    C: "as custas serão pagas pelo réu no início do processo.",
-                    D: "os honorários periciais devem ser adiantados pelo requerente da prova.",
-                    E: "as despesas serão rateadas entre as partes.",
-                    F: "haverá adiantamento apenas das custas iniciais."
-                },
-                correctAnswer: "B", // Atribuído aleatoriamente (alvo: 10 B)
-                category: "Disposições Finais",
-                explanation: {
-                    article: "Art. 23-B",
-                    transcription: "Nas AÇÕES e nos ACORDOS regidos por esta Lei, NÃO HAVERÁ adiantamento de custas, de preparo, de emolumentos, de honorários periciais e de quaisquer outras despesas.",
-                    justification: "Visando facilitar o acesso à justiça para a persecução de atos ímprobos, a lei isenta o autor da ação de adiantar quaisquer despesas processuais. Caso a ação seja julgada procedente, as custas serão pagas pelo réu ao final.",
-                    page: "112"
-                }
-            },
-            { // Questão 136
+            {
+               questionNumber: 131,
+               question: "O inquérito civil para apuração do ato de improbidade, conforme o Art. 23, § 2º, da LIA, deverá ser concluído no prazo de",
+               options: {
+                   A: "180 dias corridos, improrrogáveis.",
+                   B: "1 ano, contado em dias úteis, prorrogável uma única vez por igual período.",
+                   C: "365 dias corridos, prorrogável uma única vez por igual período.",
+                   D: "2 anos, sem possibilidade de prorrogação.",
+                   E: "90 dias, prorrogáveis sucessivamente, desde que de forma fundamentada.",
+                   F: "365 dias corridos, improrrogáveis, sob pena de arquivamento."
+               },
+               correctAnswer: "C", // Original: C
+               category: "Prescrição",
+               explanation: {
+                   article: "Art. 23, § 2º",
+                   transcription: "O inquérito civil para apuração do ato de improbidade será concluído no prazo de 365 DIAS CORRIDOS, prorrogável UMA ÚNICA VEZ por IGUAL período...",
+                   justification: "A lei estabelece prazos claros para a investigação do MP. O prazo inicial é de 365 dias corridos, admitindo-se uma única prorrogação por mais 365 dias.",
+                   page: "108 de 112"
+               }
+           },
+           {
+               questionNumber: 132,
+               question: "Encerrado o prazo para a conclusão do inquérito civil, e não sendo caso de arquivamento, a ação de improbidade deverá ser proposta no prazo de",
+               options: {
+                   A: "10 dias.",
+                   B: "15 dias.",
+                   C: "30 dias.",
+                   D: "60 dias.",
+                   E: "90 dias.",
+                   F: "5 dias."
+               },
+               correctAnswer: "C", // Original: C
+               category: "Prescrição",
+               explanation: {
+                   article: "Art. 23, § 3º",
+                   transcription: "Encerrado o prazo previsto no § 2º deste artigo, a ação DEVERÁ ser proposta no prazo de 30 DIAS, SE não for caso de arquivamento do inquérito civil.",
+                   justification: "Após o término do prazo máximo para a investigação (incluindo prorrogação), a lei concede ao MP o prazo de 30 dias para decidir entre ajuizar a ação ou arquivar o inquérito.",
+                   page: "108 de 112"
+               }
+           },
+           {
+               questionNumber: 133,
+               question: "Em um processo de improbidade com múltiplos réus, a suspensão ou a interrupção da prescrição que atinge um deles, de acordo com o Art. 23, § 6º, da LIA,",
+               options: {
+                   A: "beneficia apenas o réu atingido, não afetando os demais.",
+                   B: "produz efeitos relativamente a todos os que concorreram para a prática do ato.",
+                   C: "só produz efeitos para os demais se houver decisão judicial expressa nesse sentido.",
+                   D: "suspende o processo para todos, até que a situação do réu atingido seja resolvida.",
+                   E: "interrompe o prazo apenas para o réu atingido, mas suspende para os demais.",
+                   F: "não produz efeitos para os demais, em respeito à individualização da pena."
+               },
+               correctAnswer: "B", // Original: B
+               category: "Prescrição",
+               explanation: {
+                   article: "Art. 23, § 6º",
+                   transcription: "A suspensão e a interrupção da prescrição produzem efeitos relativamente A TODOS os que CONCORRERAM para a prática do ato de improbidade.",
+                   justification: "A lei adota a regra da comunicabilidade das causas suspensivas e interruptivas da prescrição no concurso de agentes. Se a prescrição é suspensa ou interrompida para um dos coautores ou partícipes, o mesmo efeito se estende aos demais envolvidos no mesmo ato.",
+                   page: "110 de 112"
+               }
+           },
+           {
+               questionNumber: 134,
+               question: "O reconhecimento da prescrição intercorrente da pretensão sancionadora pelo juiz ou tribunal, seja de ofício ou a requerimento,",
+               options: {
+                   A: "independe de manifestação do Ministério Público.",
+                   B: "deverá ocorrer depois de ouvido o Ministério Público.",
+                   C: "só pode ser feito a requerimento do réu.",
+                   D: "só pode ser feito de ofício pelo juiz.",
+                   E: "depende da concordância do autor da ação.",
+                   F: "deve aguardar o final da instrução processual."
+               },
+               correctAnswer: "B", // Original: B
+               category: "Prescrição",
+               explanation: {
+                   article: "Art. 23, § 8º",
+                   transcription: "O juiz ou o tribunal, DEPOIS de ouvido o Ministério Público, deverá, de ofício ou a requerimento da parte interessada, reconhecer a PRESCRIÇÃO INTERCORRENTE...",
+                   justification: "Antes de declarar a prescrição que ocorre no curso do processo (intercorrente), o juiz tem o dever legal de ouvir o Ministério Público, garantindo o contraditório sobre a questão prejudicial de mérito.",
+                   page: "110 de 112"
+               }
+           },
+           {
+               questionNumber: 135,
+               question: "No que se refere às despesas processuais em ações e acordos regidos pela Lei de Improbidade Administrativa, a legislação estabelece que",
+               options: {
+                   A: "o Ministério Público deve adiantar os honorários periciais.",
+                   B: "não haverá adiantamento de custas, de preparo, de emolumentos ou de quaisquer outras despesas.",
+                   C: "o réu deve pagar as custas iniciais para poder contestar.",
+                   D: "as custas serão pagas ao final, mesmo em caso de improcedência.",
+                   E: "a pessoa jurídica lesada, se intervir, arcará com metade das despesas.",
+                   F: "honorários periciais são isentos nesse tipo de ação."
+               },
+               correctAnswer: "B", // Original: B
+               category: "Disposições Finais",
+               explanation: {
+                   article: "Art. 23-B",
+                   transcription: "Nas AÇÕES e nos ACORDOS regidos por esta Lei, NÃO HAVERÁ adiantamento de custas, de preparo, de emolumentos, de honorários periciais e de quaisquer outras despesas.",
+                   justification: "A lei garante a gratuidade inicial do processo, dispensando o autor de adiantar qualquer valor a título de custas ou despesas processuais, que só serão cobradas ao final, do réu, em caso de procedência.",
+                   page: "112 de 112"
+               }
+           },
+            {
                 questionNumber: 136,
                 question: "A condenação do autor da ação de improbidade ao pagamento de honorários sucumbenciais, conforme a Lei nº 8.429/92,",
                 options: {
-                    A: "ocorrerá sempre que a ação for julgada improcedente.",
+                    A: "é a regra em caso de improcedência da ação.",
                     B: "ocorrerá em caso de improcedência da ação, se comprovada a má-fé.",
-                    C: "ocorrerá em caso de procedência da ação, a serem pagos pelo réu.",
-                    D: "é vedada em qualquer hipótese.",
-                    E: "só ocorrerá se o autor for a pessoa jurídica lesada.",
-                    F: "ocorrerá em caso de extinção sem mérito, por abandono da causa."
+                    C: "é vedada em qualquer hipótese, mesmo em caso de má-fé.",
+                    D: "ocorrerá sempre que a ação for julgada improcedente, independentemente de má-fé.",
+                    E: "só ocorrerá se o autor for a pessoa jurídica lesada, e não o MP.",
+                    F: "será devida ao réu, mas paga pelo Estado, e não pelo membro do MP."
                 },
-                correctAnswer: "B", // Atribuído aleatoriamente (alvo: 10 B)
+                correctAnswer: "B", // Original: B
                 category: "Disposições Finais",
                 explanation: {
                     article: "Art. 23-B, § 2º",
                     transcription: "Haverá condenação em honorários sucumbenciais em caso de IMPROCEDÊNCIA da ação de improbidade SE comprovada má-fé.",
-                    justification: "A regra geral é a ausência de condenação em honorários para o autor, a fim de não inibir a propositura de ações. A condenação é uma exceção, aplicável somente quando a ação é julgada improcedente e, cumulativamente, fica demonstrado que o autor agiu com má-fé.",
-                    page: "112"
+                    justification: "A responsabilização do autor por honorários é excepcional. Ela só acontece se a ação for julgada improcedente e, além disso, ficar demonstrado que o autor agiu com má-fé (dolo) ao propor ou conduzir o processo.",
+                    page: "112 de 112"
                 }
             },
-            { // Questão 137
+            {
                 questionNumber: 137,
                 question: "As sentenças cíveis e penais produzirão efeitos em relação à ação de improbidade, vinculando a decisão do juízo, quando concluírem pela",
                 options: {
-                    A: "falta de provas.",
-                    B: "atipicidade da conduta.",
+                    A: "prescrição da pretensão punitiva ou reparatória.",
+                    B: "atipicidade da conduta na respectiva esfera.",
                     C: "inexistência da conduta ou negativa da autoria.",
-                    D: "prescrição.",
-                    E: "excludente de culpabilidade.",
-                    F: "nulidade processual."
+                    D: "insuficiência de provas para a condenação.",
+                    E: "existência de causa excludente de culpabilidade.",
+                    F: "nulidade processual absoluta."
                 },
-                correctAnswer: "C", // Atribuído aleatoriamente (alvo: 10 C)
-                category: "Independência das Instâncias",
+                correctAnswer: "C", // Original: C
+                category: "Disposições Penais",
                 explanation: {
                     article: "Art. 21, § 3º",
                     transcription: "As SENTENÇAS CIVIS e PENAIS produzirão efeitos em relação à ação de improbidade QUANDO concluírem pela: Inexistência da conduta; ou Negativa da autoria.",
-                    justification: "O dispositivo consagra a independência relativa das instâncias. A decisão de outra esfera (cível ou penal) só vinculará a ação de improbidade se negar categoricamente a existência do fato ou a participação do réu, pois, nesses casos, não há mais base fática para a condenação por improbidade.",
-                    page: "105"
+                    justification: "A comunicação entre as instâncias ocorre quando a decisão cível ou penal nega a própria materialidade do fato (inexistência da conduta) ou afasta a participação do réu (negativa de autoria), tornando inviável a responsabilização por improbidade pelos mesmos fatos.",
+                    page: "105 de 112"
                 }
             },
-            { // Questão 138
-                questionNumber: 138,
-                question: "Instaurado o procedimento administrativo para apurar a prática de ato de improbidade, a comissão processante deverá, obrigatoriamente,",
-                options: {
-                    A: "afastar preventivamente o servidor investigado.",
-                    B: "concluir o procedimento em 30 dias.",
-                    C: "dar conhecimento ao Ministério Público e ao Tribunal ou Conselho de Contas sobre a existência do procedimento.",
-                    D: "solicitar autorização judicial para prosseguir.",
-                    E: "manter sigilo absoluto sobre o procedimento.",
-                    F: "aplicar as sanções administrativas cabíveis ao final."
-                },
-                correctAnswer: "C", // Atribuído aleatoriamente (alvo: 10 C)
-                category: "Procedimento Administrativo",
-                explanation: {
-                    article: "Art. 15",
-                    transcription: "A COMISSÃO PROCESSANTE dará conhecimento ao Ministério Público E ao Tribunal ou Conselho de Contas da existência de procedimento administrativo para apurar a prática de ato de improbidade.",
-                    justification: "O Art. 15 estabelece um dever de comunicação por parte da comissão processante. Essa medida visa a transparência e a colaboração entre as diferentes instâncias de controle, permitindo que o MP e o Tribunal de Contas tomem ciência da apuração e, se desejarem, acompanhem o procedimento.",
-                    page: "66"
-                }
-            },
-            { // Questão 139
-                questionNumber: 139,
-                question: "Em uma ação de improbidade com três réus, a sentença condenatória",
-                options: {
-                    A: "implicará responsabilidade solidária entre todos pelo ressarcimento integral do dano.",
-                    B: "deverá ocorrer no limite da participação e dos benefícios diretos de cada um, sendo vedada a solidariedade.",
-                    C: "será dividida em partes iguais entre os réus.",
-                    D: "condenará apenas o agente público, isentando os particulares.",
-                    E: "será solidária apenas quanto à multa civil.",
-                    F: "dependerá da confissão de ao menos um dos réus."
-                },
-                correctAnswer: "B", // Atribuído aleatoriamente (alvo: 10 B)
-                category: "Sentença",
-                explanation: {
-                    article: "Art. 17-C, § 2º",
-                    transcription: "Na hipótese de litisconsórcio passivo, a condenação ocorrerá NO LIMITE da participação e dos benefícios diretos, VEDADA qualquer solidariedade.",
-                    justification: "A lei proíbe expressamente a condenação solidária. Cada réu deve ser responsabilizado individualmente, de acordo com o grau de sua participação no ato ilícito e os benefícios diretos que obteve, exigindo do juiz uma análise pormenorizada da conduta de cada um.",
-                    page: "93"
-                }
-            },
-            { // Questão 140
-                questionNumber: 140,
-                question: "Conforme o Art. 23-A da Lei nº 8.429/92, em relação aos agentes que atuam na prevenção ou repressão de atos de improbidade,",
-                options: {
-                    A: "deverão ser submetidos a avaliação de desempenho anual.",
-                    B: "é dever do poder público oferecer contínua capacitação.",
-                    C: "receberão gratificação especial por produtividade.",
-                    D: "deverão apresentar declaração de bens semestralmente.",
-                    E: "terão garantia de inamovibilidade.",
-                    F: "responderão objetivamente por eventuais falhas."
-                },
-                correctAnswer: "B", // Atribuído aleatoriamente (alvo: 10 B)
-                category: "Disposições Finais",
-                explanation: {
-                    article: "Art. 23-A",
-                    transcription: "É dever do PODER PÚBLICO oferecer contínua capacitação aos agentes públicos e políticos que atuem com prevenção ou repressão de atos de improbidade administrativa.",
-                    justification: "O artigo introduz um dever positivo ao poder público, reconhecendo a importância da qualificação técnica e do aprimoramento constante dos agentes que trabalham diretamente com a temática da improbidade, seja na prevenção ou na repressão de ilícitos.",
-                    page: "112"
-                }
-            },
-             { // Questão 141
-                questionNumber: 141,
-                question: "A sentença de mérito que condena um réu por ato de improbidade que causa lesão ao erário (Art. 10), quando a petição inicial o acusava de enriquecimento ilícito (Art. 9º),",
-                options: {
-                    A: "será nula, por condenar por tipo diverso do definido na inicial.",
-                    B: "será válida, pois o juiz pode dar aos fatos definição jurídica diversa.",
-                    C: "será válida apenas se a pena aplicada for menor.",
-                    D: "será nula apenas se houver prejuízo à defesa.",
-                    E: "será válida, desde que o Ministério Público concorde com a alteração.",
-                    F: "será válida, mas caberá recurso específico para corrigir o enquadramento."
-                },
-                correctAnswer: "A", // Atribuído aleatoriamente (alvo: 10 A)
-                category: "Processo Judicial",
-                explanation: {
-                    article: "Art. 17, § 10-F, I",
-                    transcription: "Será NULA a DECISÃO de MÉRITO TOTAL ou PARCIAL da ação de improbidade administrativa que: I - Condenar o requerido por tipo diverso daquele definido na petição inicial;",
-                    justification: "O dispositivo consagra o princípio da correlação (ou congruência) entre a acusação e a sentença. O réu se defende dos fatos e da capitulação jurídica apresentada na petição inicial. Portanto, o juiz não pode condená-lo por um enquadramento legal diferente, sob pena de nulidade da decisão.",
-                    page: "85"
-                }
-            },
-            { // Questão 142
-                questionNumber: 142,
-                question: "Na ação de improbidade administrativa, a distribuição do ônus da prova",
-                options: {
-                    A: "segue a regra geral do CPC, podendo ser invertida pelo juiz.",
-                    B: "é sempre do autor, não se admitindo inversão.",
-                    C: "não admite a imposição do ônus da prova ao réu.", // Repetida, mas correta
-                    D: "é do réu, que deve provar a licitude de sua conduta.",
-                    E: "depende da fase processual.",
-                    F: "pode ser objeto de convenção entre as partes."
-                },
-                correctAnswer: "C", // Atribuído aleatoriamente (alvo: 10 C)
-                category: "Processo Judicial",
-                explanation: {
-                    article: "Art. 17, § 19, II",
-                    transcription: "NÃO SE APLICAM na AÇÃO de IMPROBIDADE ADMINISTRATIVA: [...] II - A imposição de ônus da prova ao réu, na forma dos §§ 1º e 2º do art. 373 da Lei nº 13.105/15 (Código de Processo Civil);",
-                    justification: "A lei veda expressamente a inversão do ônus da prova em desfavor do réu na ação de improbidade. Cabe sempre ao autor da ação (Ministério Público ou ente público lesado) o dever de comprovar a ocorrência do ato ímprobo e de sua autoria.",
-                    page: "86"
-                }
-            },
-            { // Questão 143
-                questionNumber: 143,
-                question: "Durante o curso de uma ação de improbidade, a medida de afastamento do agente público de seu cargo, para evitar a prática de novos ilícitos, poderá ser determinada",
-                options: {
-                    A: "pela autoridade judicial competente, sem prejuízo da remuneração.",
-                    B: "pela autoridade administrativa superior, ad referendum do juiz.",
-                    C: "pelo Ministério Público, com comunicação ao juiz.",
-                    D: "pela autoridade judicial, com suspensão da remuneração.",
-                    E: "pelo Tribunal de Contas, se o ato envolver gestão de recursos.",
-                    F: "pela autoridade administrativa, sem prejuízo da remuneração."
-                },
-                correctAnswer: "A", // Atribuído aleatoriamente (alvo: 10 A)
-                category: "Afastamento Cautelar",
-                explanation: {
-                    article: "Art. 20, § 1º",
-                    transcription: "A AUTORIDADE JUDICIAL competente PODERÁ determinar o afastamento do agente público do exercício do cargo, do emprego ou da função, SEM PREJUÍZO da remuneração, QUANDO a medida for necessária à instrução processual ou para evitar a iminente prática de novos ilícitos.",
-                    justification: "O afastamento cautelar é uma medida de competência exclusiva da autoridade judicial no curso da ação. Não pode ser determinado pela autoridade administrativa ou pelo Ministério Público. A lei também garante que, durante o afastamento, o agente continue recebendo sua remuneração.",
-                    page: "101"
-                }
-            },
-            { // Questão 144
-                questionNumber: 144,
-                question: "Após a condenação de um agente por ato de improbidade, a pessoa jurídica lesada tem o prazo de 6 meses para iniciar o cumprimento da sentença. Caso permaneça inerte,",
-                options: {
-                    A: "o juiz determinará o arquivamento do processo.",
-                    B: "o réu ficará isento da obrigação de ressarcir.",
-                    C: "o prazo prescricional da execução começará a correr.",
-                    D: "caberá ao Ministério Público proceder à respectiva liquidação e cumprimento da sentença.",
-                    E: "o Tribunal de Contas assumirá a titularidade da execução.",
-                    F: "a sentença perderá sua eficácia executiva."
-                },
-                correctAnswer: "D", // Atribuído aleatoriamente (alvo: 10 D)
-                category: "Cumprimento de Sentença",
-                explanation: {
-                    article: "Art. 18, § 2º",
-                    transcription: "Caso a PESSOA JURÍDICA PREJUDICADA não adote as providências a que se refere o § 1º deste artigo no prazo de 6 MESES, contado do trânsito em julgado da sentença de PROCEDÊNCIA da ação, CABERÁ ao Ministério Público proceder à respectiva liquidação do dano e ao cumprimento da sentença...",
-                    justification: "A lei estabelece uma legitimidade primária para a pessoa jurídica lesada executar a sentença, mas, para evitar que a condenação se torne inócua por inércia, confere ao Ministério Público uma legitimidade subsidiária, que pode ser exercida após o decurso do prazo de 6 meses.",
-                    page: "97"
-                }
-            },
-             { // Questão 145
-                questionNumber: 145,
-                question: "A representação por ato de improbidade contra agente público que o autor da denúncia sabe ser inocente constitui crime punível com",
-                options: {
-                    A: "reclusão de 1 a 4 anos e multa.",
-                    B: "detenção de 1 a 2 anos ou multa.",
-                    C: "detenção de 6 a 10 meses e multa.",
-                    D: "apenas multa.",
-                    E: "reclusão de 2 a 8 anos e multa.",
-                    F: "prestação de serviços à comunidade."
-                },
-                correctAnswer: "C", // Atribuído aleatoriamente (alvo: 10 C)
-                category: "Crime na LIA",
-                explanation: {
-                    article: "Art. 19",
-                    transcription: "Constitui CRIME a REPRESENTAÇÃO por ato de improbidade contra agente público ou terceiro beneficiário, quando o autor da denúncia O SABE INOCENTE. Pena: DETENÇÃO de 6 a 10 MESES E MULTA.",
-                    justification: "O artigo 19 tipifica como crime a denunciação caluniosa no âmbito da improbidade administrativa e estabelece, em seu preceito secundário, a respectiva pena, que é de detenção de seis a dez meses, cumulada com sanção de multa.",
-                    page: "100"
-                }
-            },
-            { // Questão 146
-                questionNumber: 146,
-                question: "Além da sanção penal, o autor de representação por ato de improbidade contra quem sabe ser inocente",
-                options: {
-                    A: "ficará proibido de representar novamente por 5 anos.",
-                    B: "responderá por crime de desobediência.",
-                    C: "terá seus direitos políticos suspensos.",
-                    D: "será multado administrativamente.",
-                    E: "perderá eventual cargo público que ocupe.",
-                    F: "está sujeito a indenizar o denunciado pelos danos materiais, morais ou à imagem que houver provocado."
-                },
-                correctAnswer: "F", // Atribuído aleatoriamente (alvo: 10 F)
-                category: "Crime na LIA",
-                explanation: {
-                    article: "Art. 19, Parágrafo único",
-                    transcription: "Além da sanção penal, o denunciante está sujeito a indenizar o denunciado pelos danos materiais, morais ou à imagem que houver provocado.",
-                    justification: "O parágrafo único do artigo 19 estabelece a responsabilidade civil do autor da denúncia de má-fé. Independentemente da punição criminal, ele também deverá reparar todos os danos (materiais, morais e à imagem) que sua falsa acusação causou ao denunciado.",
-                    page: "100"
-                }
-            },
-            { // Questão 147
-                questionNumber: 147,
-                question: "A propositura de uma ação de improbidade em um determinado juízo impede que outras ações, com a mesma causa de pedir ou objeto, sejam julgadas por juízos diversos. Este fenômeno é conhecido como",
-                options: {
-                    A: "litispendência.",
-                    B: "prevenção de competência.",
-                    C: "coisa julgada.",
-                    D: "conexão.",
-                    E: "continência.",
-                    F: "perpetuação da jurisdição."
-                },
-                correctAnswer: "B", // Atribuído aleatoriamente (alvo: 10 B)
-                category: "Processo Judicial",
-                explanation: {
-                    article: "Art. 17, § 5º",
-                    transcription: "A propositura da ação a que se refere o caput deste artigo PREVENIRÁ a competência do juízo para todas as ações posteriormente intentadas que possuam a mesma causa de pedir ou o mesmo objeto.",
-                    justification: "O dispositivo estabelece a regra da prevenção, pela qual o juízo que primeiro tem contato com a causa (pela propositura da ação) torna-se o único competente para julgar todas as demais ações conexas, visando a segurança jurídica e a economia processual, além de evitar decisões conflitantes.",
-                    page: "79"
-                }
-            },
-            { // Questão 148
-                questionNumber: 148,
-                question: "Ao proferir a sentença em uma ação de improbidade, a Lei nº 8.429/92 determina que o juiz, entre outros fatores,",
-                options: {
-                    A: "considere os obstáculos e as dificuldades reais do gestor e as exigências das políticas públicas a seu cargo.",
-                    B: "presuma o dolo do agente em caso de dano ao erário.",
-                    C: "desconsidere os antecedentes do agente.",
-                    D: "aplique sempre as sanções de forma cumulativa.",
-                    E: "ignore as decisões de outras instâncias sobre os mesmos fatos.",
-                    F: "considere apenas as provas produzidas pelo autor da ação."
-                },
-                correctAnswer: "A", // Atribuído aleatoriamente (alvo: 10 A)
-                category: "Sentença",
-                explanation: {
-                    article: "Art. 17-C, III",
-                    transcription: "A SENTENÇA [...] DEVERÁ [...] CONSIDERAR os obstáculos e as dificuldades reais do gestor e as exigências das políticas públicas a seu cargo, SEM PREJUÍZO dos direitos dos administrados e das circunstâncias práticas que houverem imposto, limitado ou condicionado a ação do agente;",
-                    justification: "O inciso III do Art. 17-C orienta o magistrado a não realizar um julgamento puramente abstrato da legalidade, mas a levar em conta o contexto real da gestão pública, incluindo suas dificuldades, obstáculos e as pressões por resultados, em uma aproximação com o chamado \"Direito Administrativo do medo\".",
-                    page: "93"
-                }
-            },
-             { // Questão 149
+           {
+               questionNumber: 138,
+               question: "Instaurado o procedimento administrativo para apurar a prática de ato de improbidade, a comissão processante deverá, obrigatoriamente,",
+               options: {
+                   A: "concluir os trabalhos em 60 dias improrrogáveis.",
+                   B: "solicitar autorização judicial para ouvir testemunhas.",
+                   C: "dar conhecimento ao Ministério Público e ao Tribunal ou Conselho de Contas sobre a existência do procedimento.",
+                   D: "manter sigilo absoluto sobre a investigação.",
+                   E: "propor o arquivamento se não houver prova direta do dolo.",
+                   F: "afastar preventivamente o servidor investigado."
+               },
+               correctAnswer: "C", // Original: C
+               category: "Procedimento Administrativo",
+               explanation: {
+                   article: "Art. 15",
+                   transcription: "A COMISSÃO PROCESSANTE dará conhecimento ao Ministério Público E ao Tribunal ou Conselho de Contas da existência de procedimento administrativo para apurar a prática de ato de improbidade.",
+                   justification: "A lei impõe à comissão o dever de informar o MP e o órgão de controle externo (TCU, TCE ou TCM) sobre a instauração do procedimento, possibilitando o acompanhamento e a colaboração entre as instâncias.",
+                   page: "66 de 112"
+               }
+           },
+           {
+               questionNumber: 139,
+               question: "Em uma ação de improbidade com três réus, a sentença condenatória",
+               options: {
+                   A: "deverá condená-los solidariamente pelo valor total do dano e da multa.",
+                   B: "deverá ocorrer no limite da participação e dos benefícios diretos de cada um, sendo vedada a solidariedade.",
+                   C: "fixará a responsabilidade de cada um em partes iguais.",
+                   D: "condenará apenas o agente público, absolvendo os particulares.",
+                   E: "poderá fixar a solidariedade apenas quanto ao ressarcimento do dano.",
+                   F: "deixará a definição da responsabilidade de cada um para a fase de execução."
+               },
+               correctAnswer: "B", // Original: B
+               category: "Procedimento Judicial",
+               explanation: {
+                   article: "Art. 17-C, § 2º",
+                   transcription: "Na hipótese de litisconsórcio passivo, a condenação ocorrerá NO LIMITE da participação e dos benefícios diretos, VEDADA qualquer solidariedade.",
+                   justification: "A reforma da LIA proibiu a responsabilidade solidária. O juiz, na sentença, deve individualizar a condenação de cada réu, estabelecendo o montante devido por cada um com base em sua participação específica no ato e nos benefícios diretos que obteve.",
+                   page: "93 de 112"
+               }
+           },
+           {
+               questionNumber: 140,
+               question: "Conforme o Art. 23-A da Lei nº 8.429/92, em relação aos agentes que atuam na prevenção ou repressão de atos de improbidade,",
+               options: {
+                   A: "eles possuem imunidade funcional em relação aos atos praticados.",
+                   B: "é dever do poder público oferecer contínua capacitação.",
+                   C: "eles devem ser submetidos a testes de integridade anuais.",
+                   D: "eles respondem objetivamente por eventuais erros na investigação.",
+                   E: "eles têm direito a gratificação especial de desempenho.",
+                   F: "eles podem requisitar diretamente a quebra de sigilo bancário."
+               },
+               correctAnswer: "B", // Original: B
+               category: "Disposições Finais",
+               explanation: {
+                   article: "Art. 23-A",
+                   transcription: "É dever do PODER PÚBLICO oferecer contínua capacitação aos agentes públicos e políticos que atuem com prevenção ou repressão de atos de improbidade administrativa.",
+                   justification: "A lei impõe ao Poder Público a obrigação de investir na qualificação dos agentes que lidam com a improbidade, por meio de capacitação contínua, visando aprimorar a atuação na prevenção e repressão desses ilícitos.",
+                   page: "112 de 112"
+               }
+           },
+           {
+               questionNumber: 141,
+               question: "A sentença de mérito que condena um réu por ato de improbidade que causa lesão ao erário (Art. 10), quando a petição inicial o acusava de enriquecimento ilícito (Art. 9º),",
+               options: {
+                   A: "será nula, por condenar por tipo diverso do definido na inicial.",
+                   B: "é válida, pois o juiz pode dar aos fatos definição jurídica diversa (emendatio libelli).",
+                   C: "é válida, mas a pena deve ser limitada à prevista para o Art. 9º.",
+                   D: "será válida apenas se o réu tiver tido oportunidade de se defender sobre o Art. 10.",
+                   E: "será anulável, dependendo de recurso da defesa.",
+                   F: "será válida, pois ambos os tipos preveem ressarcimento do dano."
+               },
+               correctAnswer: "A", // Original: A
+               category: "Procedimento Judicial",
+               explanation: {
+                   article: "Art. 17, § 10-F, I",
+                   transcription: "Será NULA a DECISÃO de MÉRITO TOTAL ou PARCIAL da ação de improbidade administrativa que: I - Condenar o requerido por tipo diverso daquele definido na petição inicial;",
+                   justification: "A LIA veda expressamente a 'mutatio libelli' (mudança da acusação) e até mesmo a 'emendatio libelli' (dar definição jurídica diversa) pelo juiz na sentença. A condenação deve se ater estritamente ao tipo de improbidade indicado na petição inicial, sob pena de nulidade.",
+                   page: "85 de 112"
+               }
+           },
+           {
+               questionNumber: 142,
+               question: "Na ação de improbidade administrativa, a distribuição do ônus da prova",
+               options: {
+                   A: "pode ser invertida pelo juiz em favor do autor, se o réu tiver maior facilidade de produzir a prova.",
+                   B: "cabe ao réu provar a licitude de seus atos, por presunção de culpa.",
+                   C: "não admite a imposição do ônus da prova ao réu.",
+                   D: "é definida pelo juiz no despacho saneador, conforme o caso.",
+                   E: "segue a regra geral do CPC, cabendo ao autor provar o fato constitutivo e ao réu fato impeditivo.",
+                   F: "recai exclusivamente sobre o Ministério Público, mesmo que não seja o autor."
+               },
+               correctAnswer: "C", // Original: C
+               category: "Procedimento Judicial",
+               explanation: {
+                   article: "Art. 17, § 19, II",
+                   transcription: "NÃO SE APLICAM na AÇÃO de IMPROBIDADE ADMINISTRATIVA: [...] II - A imposição de ônus da prova ao réu...",
+                   justification: "A lei afasta a possibilidade de o juiz inverter o ônus da prova, mesmo nas hipóteses previstas no CPC. Em matéria de improbidade, o ônus de provar a acusação recai integralmente sobre o autor da ação.",
+                   page: "86 de 112"
+               }
+           },
+           {
+               questionNumber: 143,
+               question: "Durante o curso de uma ação de improbidade, a medida de afastamento do agente público de seu cargo, para evitar a prática de novos ilícitos, poderá ser determinada",
+               options: {
+                   A: "pela autoridade judicial competente, sem prejuízo da remuneração.",
+                   B: "pelo Ministério Público, ad referendum do juiz.",
+                   C: "pela autoridade administrativa superior, com perda da remuneração.",
+                   D: "pelo Tribunal de Contas, como medida cautelar.",
+                   E: "pela Corregedoria do órgão, independentemente de processo judicial.",
+                   F: "pela autoridade judicial, mas com suspensão da remuneração."
+               },
+               correctAnswer: "A", // Original: A
+               category: "Procedimento Judicial",
+               explanation: {
+                   article: "Art. 20, § 1º",
+                   transcription: "A AUTORIDADE JUDICIAL competente PODERÁ determinar o afastamento do agente público do exercício do cargo... SEM PREJUÍZO da remuneração, QUANDO a medida for necessária... para evitar a iminente prática de novos ilícitos.",
+                   justification: "O afastamento cautelar durante a ação judicial é de competência exclusiva do juiz. A lei também garante que o agente afastado continue recebendo sua remuneração normalmente.",
+                   page: "101 de 112"
+               }
+           },
+           {
+               questionNumber: 144,
+               question: "Após a condenação de um agente por ato de improbidade, a pessoa jurídica lesada tem o prazo de 6 meses para iniciar o cumprimento da sentença. Caso permaneça inerte,",
+               options: {
+                   A: "o processo será arquivado por perda do interesse.",
+                   B: "o juiz determinará de ofício o início da execução.",
+                   C: "o Tribunal de Contas assumirá a execução.",
+                   D: "caberá ao Ministério Público proceder à respectiva liquidação e cumprimento da sentença.", // Trocado com E original
+                   E: "o réu poderá requerer a extinção da punibilidade.",
+                   F: "o prazo será prorrogado automaticamente por mais 6 meses."
+               },
+               correctAnswer: "D", // Original: D
+               category: "Sentença e Execução",
+               explanation: {
+                   article: "Art. 18, § 2º",
+                   transcription: "Caso a PESSOA JURÍDICA PREJUDICADA não adote as providências a que se refere o § 1º deste artigo no prazo de 6 MESES... CABERÁ ao Ministério Público proceder à respectiva liquidação do dano e ao cumprimento da sentença...",
+                   justification: "A lei estabelece uma legitimidade subsidiária para o MP. Se a entidade lesada não tomar as providências executórias no prazo legal, o MP assume essa responsabilidade para garantir a efetividade da condenação.",
+                   page: "97 de 112"
+               }
+           },
+           {
+               questionNumber: 145,
+               question: "A representação por ato de improbidade contra agente público que o autor da denúncia sabe ser inocente constitui crime punível com",
+               options: {
+                   A: "reclusão e multa.",
+                   B: "apenas multa.",
+                   C: "detenção de 6 a 10 meses e multa.",
+                   D: "prestação de serviços à comunidade.",
+                   E: "detenção de 1 a 2 anos.",
+                   F: "advertência administrativa."
+               },
+               correctAnswer: "C", // Original: C
+               category: "Disposições Penais",
+               explanation: {
+                   article: "Art. 19",
+                   transcription: "Constitui CRIME a REPRESENTAÇÃO por ato de improbidade contra agente público ou terceiro beneficiário, quando o autor da denúncia O SABE INOCENTE. Pena: DETENÇÃO de 6 a 10 MESES E MULTA.",
+                   justification: "O Art. 19 da LIA tipifica a conduta como crime e estabelece a pena de detenção (regime semiaberto ou aberto) de 6 a 10 meses, além de multa.",
+                   page: "100 de 112"
+               }
+           },
+           {
+               questionNumber: 146,
+               question: "Além da sanção penal, o autor de representação por ato de improbidade contra quem sabe ser inocente",
+               options: {
+                   A: "perderá seus direitos políticos por 5 anos.",
+                   B: "ficará proibido de fazer novas representações.",
+                   C: "deverá retratar-se publicamente.",
+                   D: "responderá a processo administrativo disciplinar.",
+                   E: "poderá ter seus bens tornados indisponíveis.",
+                   F: "está sujeito a indenizar o denunciado pelos danos materiais, morais ou à imagem que houver provocado."
+               },
+               correctAnswer: "F", // Original: F
+               category: "Disposições Penais",
+               explanation: {
+                   article: "Art. 19, Parágrafo único",
+                   transcription: "Além da sanção penal, o denunciante está sujeito a indenizar o denunciado pelos danos materiais, morais ou à imagem que houver provocado.",
+                   justification: "A lei prevê a responsabilidade civil do denunciante de má-fé, que deverá reparar todos os prejuízos causados ao denunciado inocente, abrangendo danos patrimoniais, extrapatrimoniais (morais) e danos à sua imagem.",
+                   page: "100 de 112"
+               }
+           },
+           {
+               questionNumber: 147,
+               question: "A propositura de uma ação de improbidade em um determinado juízo impede que outras ações, com a mesma causa de pedir ou objeto, sejam julgadas por juízos diversos. Este fenômeno é conhecido como",
+               options: {
+                   A: "litispendência.",
+                   B: "prevenção de competência.",
+                   C: "coisa julgada.",
+                   D: "conexão.",
+                   E: "continência.",
+                   F: "perpetuação da jurisdição."
+               },
+               correctAnswer: "B", // Original: B
+               category: "Procedimento Judicial",
+               explanation: {
+                   article: "Art. 17, § 5º",
+                   transcription: "A propositura da ação a que se refere o caput deste artigo PREVENIRÁ a competência do juízo...",
+                   justification: "O Art. 17, § 5º, trata especificamente da prevenção, que é o critério que fixa a competência em um determinado juízo quando há mais de um juízo potencialmente competente para causas conexas ou com mesma causa de pedir/objeto. O primeiro a receber a ação torna-se prevento.",
+                   page: "79 de 112"
+               }
+           },
+           {
+               questionNumber: 148,
+               question: "Ao proferir a sentença em uma ação de improbidade, a Lei nº 8.429/92 determina que o juiz, entre outros fatores,",
+               options: {
+                   A: "considere os obstáculos e as dificuldades reais do gestor e as exigências das políticas públicas a seu cargo.",
+                   B: "desconsidere a atuação do agente em minorar os prejuízos, pois o ato já foi consumado.",
+                   C: "aplique as sanções sempre de forma cumulativa.",
+                   D: "presuma o dolo se a ilegalidade for manifesta.",
+                   E: "desconsidere os antecedentes do agente.",
+                   F: "ignore as consequências práticas da decisão."
+               },
+               correctAnswer: "A", // Original: A
+               category: "Procedimento Judicial",
+               explanation: {
+                   article: "Art. 17-C, III",
+                   transcription: "A SENTENÇA [...] DEVERÁ [...] CONSIDERAR os obstáculos e as dificuldades reais do gestor e as exigências das políticas públicas a seu cargo...",
+                   justification: "A lei orienta o juiz a contextualizar a conduta do agente, levando em conta as dificuldades inerentes à gestão pública e as pressões por resultados, evitando um julgamento excessivamente rigoroso e desconectado da realidade administrativa.",
+                   page: "93 de 112"
+               }
+           },
+            {
                 questionNumber: 149,
                 question: "Na dosimetria para aplicação das sanções por ato de improbidade, o juiz deverá considerar, de forma isolada ou cumulativa,",
                 options: {
                     A: "apenas a extensão do dano causado.",
-                    B: "apenas o proveito patrimonial obtido pelo agente.",
-                    C: "apenas a gravidade da infração.",
-                    D: "apenas os princípios da proporcionalidade e razoabilidade.",
+                    B: "somente o proveito patrimonial obtido pelo agente.",
+                    C: "exclusivamente a gravidade da infração.",
+                    D: "apenas as circunstâncias atenuantes.",
                     E: "os antecedentes do agente, entre outros fatores.",
-                    F: "apenas a natureza da infração."
+                    F: "a repercussão do caso na mídia."
                 },
-                correctAnswer: "E", // Atribuído aleatoriamente (alvo: 10 E)
-                category: "Sentença",
+                correctAnswer: "E", // Original: E
+                category: "Sanções",
                 explanation: {
                     article: "Art. 17-C, IV, g",
                     transcription: "A SENTENÇA [...] DEVERÁ [...] CONSIDERAR, para a aplicação das sanções, de forma isolada ou cumulativa: [...] g) os antecedentes do agente;",
-                    justification: "O inciso IV do Art. 17-C elenca uma série de fatores que devem ser ponderados pelo juiz ao definir as penas (dosimetria). A alínea \"g\" inclui expressamente os antecedentes do agente como um desses critérios a serem considerados na individualização da sanção.",
-                    page: "93"
+                    justification: "O Art. 17-C, IV, lista diversos fatores que o juiz deve ponderar ao definir as sanções, incluindo a vida pregressa do agente (seus antecedentes), como um dos elementos para individualizar a pena.",
+                    page: "93 de 112"
                 }
             },
-            { // Questão 150
+            {
                 questionNumber: 150,
                 question: "A ação por improbidade administrativa, conforme expressamente definido no Art. 17-D da LIA,",
                 options: {
-                    A: "é uma ação civil para proteção do patrimônio público.",
-                    B: "tem caráter exclusivamente reparatório.",
-                    C: "pode ser usada para controlar a legalidade de políticas públicas.",
-                    D: "é repressiva e de caráter sancionatório, não se confundindo com uma ação civil.",
-                    E: "visa primordialmente a anulação do ato administrativo ilegal.",
-                    F: "substitui a ação popular em casos de lesão ao erário."
+                    A: "tem natureza predominantemente reparatória.",
+                    B: "pode ser usada para controlar a legalidade de políticas públicas.",
+                    C: "visa proteger interesses difusos como o meio ambiente.",
+                    D: "é repressiva e de caráter sancionatório, não se confundindo com uma ação civil.", // Trocado com F original
+                    E: "substitui a ação civil pública em casos de dano ao patrimônio.",
+                    F: "constitui uma modalidade de ação civil."
                 },
-                correctAnswer: "D", // Atribuído aleatoriamente (alvo: 10 D)
-                category: "Natureza da Ação",
+                correctAnswer: "D", // Original: D
+                category: "Procedimento Judicial",
                 explanation: {
                     article: "Art. 17-D",
                     transcription: "A ação por improbidade administrativa é repressiva, de caráter sancionatório, destinada à aplicação de sanções de CARÁTER PESSOAL previstas nesta Lei, e NÃO CONSTITUI AÇÃO CIVIL...",
-                    justification: "O artigo em questão define a natureaza jurídica da ação de improbidade, deixando claro seu viés punitivo (repressivo e sancionatório) e pessoal contra o agente ímprobo. A lei faz questão de distingui-la da ação civil (como a Ação Civil Pública), que tem um objeto mais amplo de proteção a direitos coletivos.",
-                    page: "95"
+                    justification: "A lei define claramente a natureza da ação de improbidade como sendo punitiva (repressiva, sancionatória) e voltada à responsabilização pessoal do agente. O artigo também veda seu uso para finalidades típicas da ação civil pública.",
+                    page: "95 de 112"
                 }
             }
         ];
 
 
-        // --- O RESTANTE DO CÓDIGO JAVASCRIPT PERMANECE O MESMO DA VERSÃO ANTERIOR ---
-        // (Elementos do DOM, Variáveis de Estado, renderQuiz, updateProgress, Event Listener de clique, analyzePerformance, Event Listener finishBtn, Event Listener DOMContentLoaded)
-       // Elementos do DOM
+        // --- Elementos do DOM e Variáveis de Estado ---
         const loadingEl = document.getElementById('loading');
         const quizContainerEl = document.getElementById('quiz-container');
         const finishBtnEl = document.getElementById('finish-btn');
@@ -1460,7 +1450,6 @@
         const restartBtnEl = document.getElementById('restart-btn');
 
 
-        // Variáveis de Estado do Quiz
         let userAnswers = {}; // { index: "opcao" }
         let questionTimers = {}; // { index: tempo_ms }
         let currentQuestionStartTime;
@@ -1468,47 +1457,33 @@
         let startTime;
         let performanceChart;
         let answeredCount = 0;
-        let quizStartTimeSet = false; // Flag para garantir que o startTime seja definido apenas uma vez
+        let quizStartTimeSet = false;
 
 
-       // Função para embaralhar as opções (Fisher-Yates shuffle) - DESATIVADA
-       /*
-       function shuffleObject(obj) {
-            let keys = Object.keys(obj);
-            for (let i = keys.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [keys[i], keys[j]] = [keys[j], keys[i]]; // Swap keys
-            }
-            let shuffledObj = {};
-            keys.forEach(key => {
-                shuffledObj[key] = obj[key];
-            });
-            return shuffledObj;
-        }
-        */
-
-        // Função para renderizar as questões do quiz
-        function renderQuiz() {
-            quizContainerEl.innerHTML = ''; // Limpa container
+       // --- Função renderQuiz ---
+       function renderQuiz() {
+            quizContainerEl.innerHTML = ''; // Limpa o container antes de renderizar
             quizData.forEach((q, index) => {
                 const questionElement = document.createElement('div');
                 questionElement.className = 'bg-white p-5 sm:p-6 rounded-lg shadow border border-gray-200';
                 questionElement.id = `question-${index}`;
 
-                // Usa a ordem original A-F
-                const options = q.options;
+                const options = q.options; // Mantém a ordem original A-F
 
                 let optionsHTML = '';
-                // Cria os botões para cada opção na ordem original
-                for (const key in options) {
-                    optionsHTML += `
-                        <button class="option-btn" data-question-index="${index}" data-option-key="${key}">
-                            <span class="font-semibold mr-2">${key})</span> ${options[key]}
-                        </button>
-                    `;
-                }
+                 // Itera sobre as chaves A, B, C, D, E, F na ordem correta
+                 ['A', 'B', 'C', 'D', 'E', 'F'].forEach(key => {
+                     if (options[key]) { // Verifica se a opção existe
+                        optionsHTML += `
+                            <button class="option-btn" data-question-index="${index}" data-option-key="${key}">
+                                <span class="font-semibold mr-2">${key})</span> ${options[key]}
+                            </button>
+                        `;
+                    }
+                 });
 
-                // Monta o HTML da questão
+
+                // Monta o HTML da questão e da explicação (seguindo a ordem pedida)
                 questionElement.innerHTML = `
                     <p class="text-base sm:text-lg font-medium leading-relaxed mb-4"><span class="font-bold">${q.questionNumber}.</span> ${q.question}</p>
                     <div class="options-container mt-4 space-y-1">
@@ -1517,32 +1492,29 @@
                     <!-- Área para exibir a explicação -->
                     <div id="explanation-${index}" class="explanation">
                         <div class="p-4 space-y-2 text-sm sm:text-base">
-                            <p><strong class="text-gray-900">Resposta Correta:</strong> <span class="font-bold text-green-700">${q.correctAnswer}</span> - ${q.options[q.correctAnswer]}</p>
-                            ${q.explanation.article ? `<p><strong class="text-gray-900">Artigo:</strong> ${q.explanation.article}</p>` : ''}
-                             ${q.explanation.transcription ? `<div class="article-transcription"><strong class="text-gray-900 font-sans text-sm sm:text-base block mb-1">Transcrição:</strong>${q.explanation.transcription}</div>` : ''}
-                            <p><strong class="text-gray-900">Justificativa:</strong> ${q.explanation.justification}</p>
-                             ${q.explanation.page ? `<p class="text-xs text-gray-500"><strong class="text-gray-900">Página de referência:</strong> ${q.explanation.page}</p>` : ''}
+                            <p><strong class="text-gray-900">(1) Resposta Correta:</strong> <span class="font-bold text-green-700">${q.correctAnswer}</span> - ${q.options[q.correctAnswer]}</p>
+                            ${q.explanation.article ? `<p><strong class="text-gray-900">(2) Artigo de Lei:</strong> ${q.explanation.article}</p>` : ''}
+                            ${q.explanation.transcription ? `<p class="font-mono text-xs sm:text-sm bg-gray-200 p-2 rounded"><strong class="text-gray-900 font-sans text-sm sm:text-base block mb-1">(3) Transcrição do Artigo:</strong> ${q.explanation.transcription.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</p>` : ''}
+                            <p><strong class="text-gray-900">(4) Justificativa:</strong> ${q.explanation.justification}</p>
+                            ${q.explanation.page ? `<p class="text-xs text-gray-500"><strong class="text-gray-900">(5) Página de referência:</strong> ${q.explanation.page}</p>` : ''}
                         </div>
                     </div>
                 `;
                 quizContainerEl.appendChild(questionElement);
             });
 
-            // Mostra o quiz e esconde o loading
             loadingEl.classList.add('hidden');
             quizContainerEl.classList.remove('hidden');
             finishButtonContainerEl.classList.remove('hidden');
 
-            // Inicia o timer geral e da primeira questão APÓS renderizar
             if (!quizStartTimeSet) {
                  startTime = new Date();
-                 currentQuestionStartTime = new Date(); // Inicia timer da primeira questão
-                 quizStartTimeSet = true; // Define a flag
+                 currentQuestionStartTime = new Date();
+                 quizStartTimeSet = true;
             }
-
         }
 
-        // Função para atualizar o progresso e habilitar/desabilitar botão
+        // --- Função updateProgress ---
         function updateProgress() {
             answeredCount = Object.keys(userAnswers).length;
             progressTextEl.textContent = `Respondido ${answeredCount} de ${quizData.length} questões.`;
@@ -1552,88 +1524,100 @@
              }
         }
 
-        // Event listener para cliques nos botões de opção
+        // --- Event listener para cliques nas opções ---
         quizContainerEl.addEventListener('click', (e) => {
             const button = e.target.closest('.option-btn');
             if (button && !button.classList.contains('disabled')) {
                 const questionIndex = parseInt(button.dataset.questionIndex, 10);
                 const selectedOptionKey = button.dataset.optionKey;
 
-                // Evita responder a mesma questão múltiplas vezes (embora já desabilitado)
+                // Previne responder novamente
                 if (userAnswers.hasOwnProperty(questionIndex)) return;
 
-                // Calcula o tempo gasto na questão
-                const questionEndTime = new Date();
-                const questionTime = questionEndTime - (questionTimers[questionIndex]?.startTime || currentQuestionStartTime || startTime); // Usa start específico ou global
-                questionTimers[questionIndex] = { time: questionTime, startTime: currentQuestionStartTime }; // Guarda tempo e início
+                 // Calcula o tempo da questão
+                 if (currentQuestionStartTime) {
+                    const questionEndTime = new Date();
+                    const questionTime = questionEndTime - currentQuestionStartTime;
+                    questionTimers[questionIndex] = questionTime;
+                 }
 
+                // Armazena a resposta
                 userAnswers[questionIndex] = selectedOptionKey;
                 const questionData = quizData[questionIndex];
+
+                // Elementos visuais
                 const optionsContainer = button.closest('.options-container');
                 const allOptionButtons = optionsContainer.querySelectorAll('.option-btn');
+                const explanationEl = document.getElementById(`explanation-${questionIndex}`);
 
+                // Desabilita e marca as opções
                 allOptionButtons.forEach(btn => {
-                    btn.classList.add('disabled'); // Desabilita todas as opções
+                    btn.classList.add('disabled');
+                    // Marca a correta sempre
                     if (btn.dataset.optionKey === questionData.correctAnswer) {
-                        btn.classList.add('correct'); // Marca a correta
+                        btn.classList.add('correct');
                     }
                 });
 
-                // Marca a selecionada (correta ou incorreta)
+                // Verifica acerto/erro e marca a selecionada se incorreta
                 if (selectedOptionKey === questionData.correctAnswer) {
                     score.correct++;
-                    // 'correct' class já foi adicionada
                 } else {
                     score.incorrect++;
-                    button.classList.add('incorrect-selected'); // Marca a incorreta selecionada
+                    button.classList.remove('correct'); // Garante que não fique verde se errada
+                    button.classList.add('incorrect-selected'); // Marca a errada escolhida
                 }
 
                 // Mostra a explicação
-                document.getElementById(`explanation-${questionIndex}`).classList.add('show');
+                if (explanationEl) {
+                    explanationEl.classList.add('show');
+                }
+
                 updateProgress();
 
-                // Define o início do timer para a *próxima* questão não respondida
-                 currentQuestionStartTime = new Date();
-
-
+                 // Inicia timer para a próxima questão, se houver
+                 if (Object.keys(userAnswers).length < quizData.length) {
+                    currentQuestionStartTime = new Date();
+                 } else {
+                     currentQuestionStartTime = null; // Quiz finalizado
+                 }
             }
         });
 
-       // Função para analisar o desempenho por categoria
+       // --- Função analyzePerformance (adaptada para gráfico de barras) ---
         function analyzePerformance() {
             const categoryPerformance = {};
 
             // Inicializa categorias
             quizData.forEach(q => {
-                if (!categoryPerformance[q.category]) {
-                    categoryPerformance[q.category] = { correct: 0, total: 0, time: 0, questions: [] };
+                const category = q.category || 'Outros'; // Categoria padrão
+                if (!categoryPerformance[category]) {
+                    categoryPerformance[category] = { correct: 0, total: 0, time: 0 };
                 }
             });
 
-            // Processa respostas
+            // Calcula performance por categoria
             quizData.forEach((q, index) => {
-                 const category = q.category || 'Sem Categoria'; // Garante que há uma categoria
-                 if (!categoryPerformance[category]) {
-                    categoryPerformance[category] = { correct: 0, total: 0, time: 0, questions: [] };
-                 }
-
+                 const category = q.category || 'Outros';
                 if (userAnswers.hasOwnProperty(index)) {
                     categoryPerformance[category].total++;
-                    categoryPerformance[category].time += questionTimers[index]?.time || 0; // Soma o tempo da questão
-                     categoryPerformance[category].questions.push(q.questionNumber); // Track questions per category
+                    categoryPerformance[category].time += questionTimers[index] || 0;
                     if (userAnswers[index] === q.correctAnswer) {
                         categoryPerformance[category].correct++;
                     }
+                } else {
+                    // Se houver questões não respondidas, conta no total
+                     categoryPerformance[category].total++;
                 }
             });
 
-            // Prepara dados para o gráfico e texto
-            const labels = Object.keys(categoryPerformance).filter(cat => categoryPerformance[cat].total > 0).sort(); // Sort categories alphabetically
+            const labels = Object.keys(categoryPerformance).filter(cat => categoryPerformance[cat].total > 0).sort();
             const dataPercentages = labels.map(label => {
                 const cat = categoryPerformance[label];
-                return (cat.correct / cat.total) * 100;
+                return cat.total > 0 ? (cat.correct / cat.total) * 100 : 0;
             });
 
+            // --- Geração do texto de Pontos Fortes/Fracos ---
             let strengthsHTML = '<p class="font-semibold text-green-700 mb-1">Pontos Fortes (>= 70% de acerto):</p><ul class="list-disc list-inside text-gray-700 space-y-1">';
             let weaknessesHTML = '<p class="font-semibold text-red-700 mt-4 mb-1">Pontos a Melhorar (< 70% de acerto):</p><ul class="list-disc list-inside text-gray-700 space-y-1">';
             let hasStrengths = false;
@@ -1642,7 +1626,7 @@
             labels.forEach((label, i) => {
                 const percentage = dataPercentages[i];
                 const cat = categoryPerformance[label];
-                const avgTimeSeconds = cat.total > 0 ? (cat.time / cat.total / 1000).toFixed(1) : 'N/A';
+                const avgTimeSeconds = cat.total > 0 && cat.time > 0 ? (cat.time / cat.total / 1000).toFixed(1) : 'N/A';
                 const itemHTML = `<li><strong>${label}:</strong> ${percentage.toFixed(0)}% (${cat.correct}/${cat.total}) - Tempo médio: ${avgTimeSeconds}s</li>`;
 
                 if (percentage >= 70) {
@@ -1653,70 +1637,53 @@
                     hasWeaknesses = true;
                 }
             });
-
             strengthsHTML += '</ul>';
             weaknessesHTML += '</ul>';
-
             if (!hasStrengths) strengthsHTML = '<p class="text-gray-600">Nenhum tópico com 70% ou mais de acerto.</p>';
             if (!hasWeaknesses) weaknessesHTML = '<p class="mt-4 text-gray-600">Parabéns! Nenhum tópico com menos de 70% de acerto.</p>';
-
             strengthsWeaknessesEl.innerHTML = strengthsHTML + weaknessesHTML;
 
-            // Cria ou atualiza o gráfico
+            // --- Geração do Gráfico de Barras ---
             const ctx = document.getElementById('performanceChart').getContext('2d');
             if (performanceChart) {
-                performanceChart.destroy(); // Destrói gráfico anterior se existir
+                performanceChart.destroy();
             }
-             // Usando gráfico de barras horizontais para melhor visualização de categorias
+            // Usa gráfico de barras horizontal para melhor legibilidade dos tópicos
             performanceChart = new Chart(ctx, {
-                type: 'bar', // Tipo barra
+                type: 'bar',
                 data: {
                     labels: labels,
                     datasets: [{
                         label: '% de Acerto',
                         data: dataPercentages,
-                        backgroundColor: dataPercentages.map(p => p >= 70 ? 'rgba(34, 197, 94, 0.6)' : 'rgba(239, 68, 68, 0.6)'), // Verde para >= 70%, Vermelho para < 70%
+                        backgroundColor: dataPercentages.map(p => p >= 70 ? 'rgba(34, 197, 94, 0.6)' : 'rgba(239, 68, 68, 0.6)'),
                         borderColor: dataPercentages.map(p => p >= 70 ? 'rgba(22, 163, 74, 1)' : 'rgba(220, 38, 38, 1)'),
                         borderWidth: 1
                     }]
                 },
                 options: {
-                    indexAxis: 'y', // Eixo Y para categorias (barras horizontais)
+                    indexAxis: 'y', // Torna o gráfico de barras horizontal
                     responsive: true,
                     maintainAspectRatio: false,
                     scales: {
-                        x: { // Eixo X para percentual
+                        x: { // Eixo X agora representa a porcentagem
                             beginAtZero: true,
                             max: 100,
-                            ticks: {
-                                callback: function(value) {
-                                    return value + "%"; // Adiciona % no eixo X
-                                }
-                            }
+                            ticks: { callback: value => value + '%' }
                         },
-                        y: { // Eixo Y para categorias
-                             ticks: {
-                                autoSkip: false // Mostra todos os labels
-                            }
+                        y: { // Eixo Y agora lista os tópicos
+                            ticks: { autoSkip: false } // Garante que todos os tópicos sejam exibidos
                         }
                     },
                     plugins: {
-                        legend: {
-                            display: false // Esconde a legenda do dataset
-                        },
+                        legend: { display: false },
                         tooltip: {
-                            callbacks: {
+                             callbacks: {
                                 label: function(context) {
-                                    let label = context.dataset.label || '';
-                                    if (label) {
-                                        label += ': ';
-                                    }
-                                    if (context.parsed.x !== null) {
-                                         const categoryName = context.label;
-                                         const categoryData = categoryPerformance[categoryName];
-                                        label += `${context.parsed.x.toFixed(1)}% (${categoryData.correct}/${categoryData.total})`;
-                                    }
-                                    return label;
+                                    const label = context.label || '';
+                                    const value = context.parsed.x; // Usar 'x' para gráfico horizontal
+                                    const categoryData = categoryPerformance[label];
+                                    return `${label}: ${value.toFixed(1)}% (${categoryData.correct}/${categoryData.total})`;
                                 }
                             }
                         }
@@ -1726,40 +1693,35 @@
         }
 
 
-       // Event listener para o botão "Finalizar"
+       // --- Event listener para o botão "Finalizar" ---
         finishBtnEl.addEventListener('click', () => {
-             // Verifica se todas as questões foram respondidas (segurança)
-             if (Object.keys(userAnswers).length < quizData.length) {
-                 console.warn("Tentativa de finalizar antes de responder tudo.");
-                 return;
-             }
+             if (answeredCount < quizData.length) return; // Segurança dupla
 
             const endTime = new Date();
-             if (!startTime) { // Fallback caso o startTime não tenha sido definido
-                 console.error("Timer de início não encontrado. Usando tempo atual como fallback.");
+             if (!startTime) { // Define startTime se não foi definido ao renderizar
                  startTime = endTime;
+                 console.warn("Quiz start time was not set properly, using end time as start.");
              }
             const timeDiff = endTime - startTime;
-            const totalSeconds = Math.max(0, Math.floor(timeDiff / 1000));
+            const totalSeconds = Math.max(0, Math.floor(timeDiff / 1000)); // Garante não negativo
             const seconds = totalSeconds % 60;
             const minutes = Math.floor(totalSeconds / 60);
             const hours = Math.floor(minutes / 60);
             const displayMinutes = minutes % 60;
 
-
-            timeTakenEl.textContent = `${hours.toString().padStart(2, '0')}:${displayMinutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
-            const answeredTotal = Object.keys(userAnswers).length; // Conta as respondidas
-            avgTimeEl.textContent = answeredTotal > 0 ? (totalSeconds / answeredTotal).toFixed(1) : '0.0';
-
+            // Atualiza contadores
             correctCountEl.textContent = score.correct;
             incorrectCountEl.textContent = score.incorrect;
-            const percentage = answeredTotal > 0 ? ((score.correct / answeredTotal) * 100) : 0;
+            const percentage = answeredCount > 0 ? ((score.correct / answeredCount) * 100) : 0;
             percentageEl.textContent = `${percentage.toFixed(1)}%`;
 
-            // Limpa containers de resultados anteriores
-            wrongAnswersContentEl.innerHTML = '';
-            reviewTableBodyEl.innerHTML = '';
+            // Atualiza tempo
+            timeTakenEl.textContent = `${hours.toString().padStart(2, '0')}:${displayMinutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            avgTimeEl.textContent = answeredCount > 0 ? (totalSeconds / answeredCount).toFixed(1) : '0.0';
 
+            // Limpa e prepara revisão de erros e tabela
+            wrongAnswersContentEl.innerHTML = '';
+            reviewTableBodyEl.innerHTML = ''; // Limpa corpo da tabela
             let reviewHTML = '';
             let tableHTML = '';
             let hasWrongAnswers = false;
@@ -1767,117 +1729,120 @@
             quizData.forEach((q, index) => {
                 const userAnswerKey = userAnswers[index];
                 const isCorrect = userAnswerKey === q.correctAnswer;
-                const questionTimeMs = questionTimers[index]?.time || 0; // Pega tempo da questão
+                const questionTimeMs = questionTimers[index] || 0; // Tempo em ms
                 const questionTimeInSeconds = (questionTimeMs / 1000).toFixed(1);
-                 const userAnswerText = userAnswerKey ? `${userAnswerKey}) ${q.options[userAnswerKey]}` : 'Não respondida';
-                 const correctAnswerText = `${q.correctAnswer}) ${q.options[q.correctAnswer]}`;
+                const userAnswerText = userAnswerKey ? `${userAnswerKey}) ${q.options[userAnswerKey]}` : '<span class="text-gray-500 italic">Não respondida</span>';
+                const correctAnswerText = `${q.correctAnswer}) ${q.options[q.correctAnswer]}`;
+                // Trunca a pergunta para a tabela
+                const questionStartText = q.question.length > 80 ? q.question.substring(0, 80) + '...' : q.question;
+                const category = q.category || 'N/A';
 
-
-                 // Monta linha da Tabela Resumo (Planilha)
+                // Tabela Resumo
                  tableHTML += `
-                    <tr>
-                        <td class="px-4 py-2 text-center">${q.questionNumber}</td>
-                        <td class="px-4 py-2">${q.question.substring(0, 70)}...</td> <!-- Pergunta -->
-                        <td class="px-4 py-2">${userAnswerText}</td> <!-- Sua Resposta -->
-                        <td class="px-4 py-2">${correctAnswerText}</td> <!-- Resposta Correta -->
-                        <td class="px-4 py-2 text-center ${isCorrect ? 'correct-text' : 'incorrect-text'}">${isCorrect ? '✔️' : '❌'}</td> <!-- Acertou -->
-                         <td class="px-4 py-2">${q.category || 'N/A'}</td> <!-- Tópico -->
+                    <tr class="${isCorrect ? 'bg-green-50/30' : 'bg-red-50/30'}">
+                        <td class="px-4 py-2">${q.questionNumber}. ${questionStartText.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</td>
+                        <td class="px-4 py-2 ${isCorrect ? '' : 'incorrect-text'}">${userAnswerText.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</td>
+                        <td class="px-4 py-2 correct-text">${correctAnswerText.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</td>
+                        <td class="px-4 py-2 text-center">${isCorrect ? '<span class="text-green-600 font-bold">✔</span>' : '<span class="text-red-600 font-bold">✖</span>'}</td>
+                         <td class="px-4 py-2">${category}</td>
                     </tr>
                 `;
 
-                 // Monta detalhes da Revisão das Erradas
-                if (!isCorrect && userAnswerKey) { // Apenas se errou e respondeu
+                // Revisão de Erros
+                if (userAnswerKey && !isCorrect) {
                     hasWrongAnswers = true;
                     reviewHTML += `
                         <div class="my-4 p-4 border border-red-200 rounded-lg bg-red-50/50 text-sm sm:text-base">
-                            <p class="font-semibold text-gray-900 mb-2">${q.questionNumber}. ${q.question}</p> <!-- (A) Questão -->
-                            <p class="mt-2 text-red-700"><strong>Sua resposta (${userAnswerKey}):</strong> ${q.options[userAnswerKey]}</p> <!-- (B) Assinalada -->
-                            <p class="mt-1 text-green-700"><strong>Resposta correta (${q.correctAnswer}):</strong> ${q.options[q.correctAnswer]}</p> <!-- (B) Correta -->
+                            <p class="font-semibold text-gray-900 mb-2">${q.questionNumber}. ${q.question.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</p>
+                            <p class="mt-2 text-red-700"><strong>Sua resposta (${userAnswerKey}):</strong> ${q.options[userAnswerKey].replace(/</g, "&lt;").replace(/>/g, "&gt;")}</p>
+                            <p class="mt-1 text-green-700"><strong>Resposta correta (${q.correctAnswer}):</strong> ${q.options[q.correctAnswer].replace(/</g, "&lt;").replace(/>/g, "&gt;")}</p>
                             <div class="mt-3 text-xs sm:text-sm text-gray-800 bg-gray-100 p-3 rounded-md border-l-4 border-red-300 space-y-1">
-                                ${q.explanation.article ? `<p><strong>(C) Artigo:</strong> ${q.explanation.article}</p>` : ''}
-                                ${q.explanation.transcription ? `<div class="article-transcription"><strong class="text-gray-900 font-sans text-sm sm:text-base block mb-1">(D) Transcrição:</strong>${q.explanation.transcription}</div>` : ''}
-                                <p><strong>(E) Justificativa:</strong> ${q.explanation.justification}</p>
+                                ${q.explanation.article ? `<p><strong>Artigo:</strong> ${q.explanation.article}</p>` : ''}
+                                ${q.explanation.transcription ? `<p><strong>Transcrição:</strong> ${q.explanation.transcription.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</p>` : ''}
+                                <p><strong>Justificativa:</strong> ${q.explanation.justification.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</p>
                                 ${q.explanation.page ? `<p class="text-xs text-gray-500"><strong>Página:</strong> ${q.explanation.page}</p>` : ''}
                             </div>
-                             <p class="mt-2 text-right text-xs text-gray-500"><strong>(F) Tempo nesta questão:</strong> ${questionTimeInSeconds}s</p>
+                             <p class="mt-2 text-right text-xs text-gray-500"><strong>Tempo de resolução:</strong> ${questionTimeInSeconds}s</p>
                         </div>
                     `;
                 }
             });
 
-
-            if (!hasWrongAnswers && answeredTotal > 0) {
-                 wrongAnswersContentEl.innerHTML = '<p class="text-green-600 font-semibold text-center mt-4">Parabéns! Você acertou todas as questões que respondeu!</p>';
-                 document.getElementById('wrong-answers-review').classList.add('hidden'); // Oculta seção de revisão
-            } else if (!hasWrongAnswers && answeredTotal === 0) {
+            // Preenche revisão de erros e tabela
+            if (!hasWrongAnswers && answeredCount > 0) {
+                 wrongAnswersContentEl.innerHTML = '<p class="text-green-600 font-semibold text-center mt-4">Parabéns! Você acertou todas as questões!</p>';
+                 document.getElementById('wrong-answers-review').classList.add('hidden');
+            } else if (answeredCount === 0) {
                  wrongAnswersContentEl.innerHTML = '<p class="text-gray-600 font-semibold text-center mt-4">Você não respondeu nenhuma questão.</p>';
-                 document.getElementById('wrong-answers-review').classList.add('hidden'); // Oculta seção de revisão
+                 document.getElementById('wrong-answers-review').classList.add('hidden');
             } else {
                  wrongAnswersContentEl.innerHTML = reviewHTML;
-                 document.getElementById('wrong-answers-review').classList.remove('hidden'); // Garante que a seção esteja visível
+                 document.getElementById('wrong-answers-review').classList.remove('hidden');
             }
-
-             // Preenche a tabela resumo
             reviewTableBodyEl.innerHTML = tableHTML;
 
-            // Mostra resultados e oculta quiz
+            // Exibe resultados e oculta quiz
             resultsContainerEl.classList.remove('hidden');
             quizContainerEl.classList.add('hidden');
             finishButtonContainerEl.classList.add('hidden');
 
-            // Gera o gráfico de desempenho
+            // Gera análise de desempenho (gráfico + texto)
             analyzePerformance();
 
-            // Rola a tela para a seção de resultados
+            // Rola para os resultados
             window.scrollTo({ top: resultsContainerEl.offsetTop - 30, behavior: 'smooth' });
         });
 
-         // Event listener para o botão "Reiniciar"
+         // --- Event listener para o botão "Reiniciar" ---
         restartBtnEl.addEventListener('click', () => {
-             // Reseta variáveis de estado
+            // Reset state variables
             userAnswers = {};
             questionTimers = {};
             currentQuestionStartTime = null;
             score = { correct: 0, incorrect: 0 };
             startTime = null;
             answeredCount = 0;
-            quizStartTimeSet = false; // Reseta a flag do timer inicial
+            quizStartTimeSet = false;
 
-
-            // Oculta resultados e mostra loading/quiz
+            // Hide results, show loading
             resultsContainerEl.classList.add('hidden');
-            quizContainerEl.classList.add('hidden'); // Mantém oculto até renderizar
+            quizContainerEl.classList.add('hidden'); // Keep quiz hidden initially
             finishButtonContainerEl.classList.add('hidden');
-             loadingEl.classList.remove('hidden'); // Mostra loading novamente
+            loadingEl.classList.remove('hidden');
 
-             // Destrói gráfico antigo se existir
+            // Destroy chart if exists
             if (performanceChart) {
                 performanceChart.destroy();
                 performanceChart = null;
             }
 
-            // Limpa containers
+            // Clear dynamic content areas
             wrongAnswersContentEl.innerHTML = '';
             reviewTableBodyEl.innerHTML = '';
-             strengthsWeaknessesEl.innerHTML = '';
+            strengthsWeaknessesEl.innerHTML = '';
 
+            // Re-render the quiz after a short delay
+            setTimeout(() => {
+                 renderQuiz(); // This will re-add questions and show quiz container
+                 updateProgress(); // Reset progress text and button state
+            }, 300); // Small delay to show loading indicator
 
-             // Re-renderiza o quiz (isso também reiniciará os timers dentro de renderQuiz)
-            renderQuiz();
-            updateProgress(); // Atualiza o estado inicial do botão/texto
-
-             // Rola para o topo
+             // Scroll to top
              window.scrollTo({ top: 0, behavior: 'smooth' });
         });
 
-        // Inicia o carregamento do quiz quando o DOM estiver pronto
+        // --- Inicialização do Quiz ---
         document.addEventListener('DOMContentLoaded', () => {
-             // Simula um pequeno atraso para mostrar o loading
+             // Show loading initially, then render quiz
+             loadingEl.classList.remove('hidden');
+             quizContainerEl.classList.add('hidden');
+             finishButtonContainerEl.classList.add('hidden');
+             resultsContainerEl.classList.add('hidden');
+
              setTimeout(() => {
                 renderQuiz();
                 updateProgress();
-             }, 500); // Meio segundo de delay
-
+             }, 500); // Simulate loading time
         });
 
     </script>
